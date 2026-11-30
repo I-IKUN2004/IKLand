@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IKLand v3.0.0 — 官方文档与开发者参考</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'Noto Sans SC', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+      },
+      colors: {
+        brand: {
+          50: '#eef2ff',
+          100: '#e0e7ff',
+          500: '#6366f1',
+          600: '#4f46e5',
+          700: '#4338ca'
+        }
+      }
+    }
+  }
+};
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .doc-section {
+    animation: docEnter 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes docEnter {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  /* Left Sidebar Active State */
+  .nav-link {
+    position: relative;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+  .nav-link.active {
+    color: #4f46e5;
+    background-color: #eef2ff;
+    font-weight: 600;
+  }
+  html.dark .nav-link.active {
+    color: #818cf8;
+    background-color: rgba(99, 102, 241, 0.12);
+  }
+  .nav-link.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    bottom: 6px;
+    width: 2.5px;
+    border-radius: 999px;
+    background-color: #4f46e5;
+  }
+  html.dark .nav-link.active::before {
+    background-color: #818cf8;
+  }
+  /* Filter pills */
+  .pill-btn {
+    transition: all 0.15s ease;
+  }
+  .pill-btn.active {
+    background-color: #18181b;
+    color: #ffffff;
+    border-color: #18181b;
+  }
+  html.dark .pill-btn.active {
+    background-color: #6366f1;
+    color: #ffffff;
+    border-color: #6366f1;
+  }
+  /* Subtle scrollbars */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(161, 161, 170, 0.35); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(161, 161, 170, 0.55); }
+  /* Code block chrome */
+  .code-window {
+    background: #18181b;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .code-dots { display: flex; gap: 6px; }
+  .code-dots span { width: 10px; height: 10px; border-radius: 999px; display: block; }
+</style>
+</head>
+<body class="bg-white text-zinc-900 dark:bg-[#0b0f19] dark:text-zinc-100 transition-colors duration-200">
+
+<!-- Top Slim Glass Header -->
+<header class="sticky top-0 z-40 h-14 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/85 dark:bg-[#0b0f19]/85 backdrop-blur-md">
+  <div class="max-w-[1440px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
+    <!-- Brand -->
+    <div class="flex items-center gap-3 min-w-0">
+      <button id="mobileMenuBtn" type="button" class="lg:hidden p-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800" aria-label="打开导航菜单">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="#overview" data-jump="overview" class="flex items-center gap-2.5 group">
+        <div class="w-7 h-7 rounded-lg bg-zinc-900 dark:bg-indigo-500 text-white flex items-center justify-center font-bold text-xs tracking-tight shadow-sm">IK</div>
+        <span class="font-bold text-[15px] tracking-tight text-zinc-900 dark:text-white">IKLand</span>
+        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-500/30">v3.0.0</span>
+      </a>
+    </div>
+
+    <!-- Search & Theme Controls -->
+    <div class="flex items-center gap-2.5">
+      <button id="openSearchModalBtn" type="button" class="flex items-center gap-2.5 h-8 px-3 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 hover:border-zinc-300 dark:hover:border-zinc-700 text-xs text-zinc-500 dark:text-zinc-400 transition">
+        <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span class="hidden sm:inline">搜索文档、指令或 API...</span>
+        <kbd class="hidden md:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono rounded bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-400">Ctrl K</kbd>
+      </button>
+
+      <div class="hidden md:flex items-center gap-1 text-xs font-medium text-zinc-500 dark:text-zinc-400 pl-2 border-l border-zinc-200 dark:border-zinc-800">
+        <a href="https://levimc.org/zh-Hans/LegacyScriptEngine/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-md hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition">LSE 文档</a>
+      </div>
+
+      <button id="themeToggleBtn" type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition" title="切换深浅色主题">
+        <svg id="iconMoon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg id="iconSun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Main 3-Column Documentation Layout -->
+<div class="max-w-[1440px] mx-auto flex min-h-[calc(100vh-3.5rem)]">
+
+  <!-- Left Sidebar -->
+  <aside id="sidebar" class="fixed lg:sticky top-14 left-0 z-30 w-64 h-[calc(100vh-3.5rem)] shrink-0 overflow-y-auto border-r border-zinc-200/80 dark:border-zinc-800/80 bg-[#fafafa] dark:bg-[#0d111d] px-4 py-6 -translate-x-full lg:translate-x-0 transition-transform duration-200">
+    <nav class="space-y-6 text-[13.5px]">
+      <div>
+        <div class="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">入门指南</div>
+        <div class="space-y-0.5">
+          <button type="button" data-section="overview" class="nav-link active w-full text-left px-3 py-1.5 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/50">概览与核心特性</button>
+          <button type="button" data-section="install" class="nav-link w-full text-left px-3 py-1.5 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/50">安装部署与热更新</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">核心功能</div>
+        <div class="space-y-0.5">
+          <button type="button" data-section="commands" class="nav-link w-full text-left px-3 py-1.5 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/50 flex items-center justify-between">
+            <span>全量指令手册</span>
+            <span class="text-[11px] font-mono text-zinc-400">38</span>
+          </button>
+          <button type="button" data-section="permissions" class="nav-link w-full text-left px-3 py-1.5 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/50 flex items-center justify-between">
+            <span>权限与保护矩阵</span>
+            <span class="text-[11px] font-mono text-zinc-400">65</span>
+          </button>
+          <button type="button" data-section="i18n" class="nav-link w-full text-left px-3 py-1.5 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/50 flex items-center justify-between">
+            <span>多语言与 UI 自定义</span>
+            <span class="text-[11px] font-mono text-zinc-400">422</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">生态工具</div>
+        <div class="space-y-0.5">
+          <button type="button" data-section="migration" class="nav-link w-full text-left px-3 py-1.5 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/50 flex items-center justify-between">
+            <span>跨插件数据迁移</span>
+            <span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">NEW</span>
+          </button>
+          <button type="button" data-section="chunkreset" class="nav-link w-full text-left px-3 py-1.5 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/50">离线区块重置工具</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">开发者文档</div>
+        <div class="space-y-0.5">
+          <button type="button" data-section="api" class="nav-link w-full text-left px-3 py-1.5 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/50 flex items-center justify-between">
+            <span>开发者 API 参考</span>
+            <span class="text-[11px] font-mono text-zinc-400">83</span>
+          </button>
+          <button type="button" data-section="deploy" class="nav-link w-full text-left px-3 py-1.5 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/50">发布到 GitHub Pages</button>
+        </div>
+      </div>
+
+      <div class="pt-5 border-t border-zinc-200/80 dark:border-zinc-800/80 px-3 text-[11.5px] text-zinc-400 dark:text-zinc-500 space-y-1">
+        <div>原作者：<span class="text-zinc-600 dark:text-zinc-300">子邪</span></div>
+        <div>二次开发：<span class="text-zinc-600 dark:text-zinc-300">I IKUN2004</span></div>
+        <div class="pt-1 font-mono text-[11px]">Engine: LeviLamina · lse-nodejs</div>
+      </div>
+    </nav>
+  </aside>
+
+  <div id="mobileBackdrop" class="fixed inset-0 z-20 bg-zinc-950/40 backdrop-blur-[2px] hidden lg:hidden"></div>
+
+  <!-- Center Reading Canvas -->
+  <main class="flex-1 min-w-0 px-5 sm:px-10 lg:px-14 py-9 sm:py-12">
+    <div class="max-w-[820px] mx-auto">
+
+      <!-- ==================== SECTION 1: OVERVIEW ==================== -->
+      <section data-doc-section="overview" class="doc-section space-y-10">
+        <div class="space-y-4 pb-8 border-b border-zinc-200/80 dark:border-zinc-800/80">
+          <div class="inline-flex items-center gap-2 text-xs font-medium text-indigo-600 dark:text-indigo-400">
+            <span>入门指南</span>
+            <span class="text-zinc-300 dark:text-zinc-700">/</span>
+            <span class="text-zinc-500 dark:text-zinc-400">IKLand v3.0.0</span>
+          </div>
+          <h1 class="text-3xl sm:text-[38px] font-extrabold tracking-tight text-zinc-900 dark:text-white leading-[1.18]">
+            面向 Minecraft BDS 的高性能模块化领地系统
+          </h1>
+          <p class="text-[15.5px] leading-7 text-zinc-600 dark:text-zinc-400 max-w-2xl">
+            基于 <span class="font-medium text-zinc-900 dark:text-zinc-200">LeviLamina + lse-nodejs</span> 深度重构。采用 Schema v2 分键 LevelDB 与 Proxy O(1) 脏数据增量写入、官方真命令树、原地无损热更新与 422 条全量语言包，兼顾大型生存服的高并发性能与丝滑操作体验。
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="button" data-jump="install" class="px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white text-sm font-medium transition shadow-sm">
+              快速安装部署 →
+            </button>
+            <button type="button" data-jump="commands" class="px-4 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900 text-zinc-700 dark:text-zinc-200 text-sm font-medium transition">
+              浏览 38 条指令
+            </button>
+            <button type="button" data-jump="api" class="px-4 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900 text-zinc-700 dark:text-zinc-200 text-sm font-medium transition">
+              开发者 API (83)
+            </button>
+          </div>
+        </div>
+
+        <!-- Clean Hairline Stats Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200/80 dark:divide-zinc-800/80 border border-zinc-200/80 dark:border-zinc-800/80 rounded-xl bg-zinc-50/50 dark:bg-zinc-900/30">
+          <div class="p-4 sm:p-5">
+            <div class="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">38</div>
+            <div class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">玩家与控制台指令</div>
+          </div>
+          <div class="p-4 sm:p-5">
+            <div class="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">65</div>
+            <div class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">权限与世界保护项</div>
+          </div>
+          <div class="p-4 sm:p-5">
+            <div class="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">83</div>
+            <div class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">对外导出开发者 API</div>
+          </div>
+          <div class="p-4 sm:p-5">
+            <div class="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">422</div>
+            <div class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">可自定义语言条目</div>
+          </div>
+        </div>
+
+        <!-- Core Highlights -->
+        <div id="ov-highlights" class="space-y-4">
+          <h2 class="text-xl font-bold tracking-tight text-zinc-900 dark:text-white">v3.0.0 核心升级</h2>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 hover:border-zinc-300 dark:hover:border-zinc-700 transition">
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-6 h-6 rounded-md bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xs font-bold">01</span>
+                <h3 class="font-semibold text-[15px] text-zinc-900 dark:text-white">Schema v2 分键 + O(1) 脏写</h3>
+              </div>
+              <p class="text-[13.5px] leading-6 text-zinc-600 dark:text-zinc-400">每块领地独立存储为 <code class="font-mono text-xs px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200">land:&lt;id&gt;</code>，由 Proxy 自动追踪变更集合，保存耗时从全库遍历降至 O(1) 毫秒级。</p>
+            </div>
+
+            <div class="p-5 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 hover:border-zinc-300 dark:hover:border-zinc-700 transition">
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-6 h-6 rounded-md bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs font-bold">02</span>
+                <h3 class="font-semibold text-[15px] text-zinc-900 dark:text-white">极速固定点传送 + 4s 缓降</h3>
+              </div>
+              <p class="text-[13.5px] leading-6 text-zinc-600 dark:text-zinc-400">已设固定传送点与地标直接传送并赋予 4 秒缓降保护，彻底解决空岛、地毯、玻璃平台被误判拒传的问题。</p>
+            </div>
+
+            <div class="p-5 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 hover:border-zinc-300 dark:hover:border-zinc-700 transition">
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-6 h-6 rounded-md bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xs font-bold">03</span>
+                <h3 class="font-semibold text-[15px] text-zinc-900 dark:text-white">真命令注册 + 原地热更新</h3>
+              </div>
+              <p class="text-[13.5px] leading-6 text-zinc-600 dark:text-zinc-400">使用官方 <code class="font-mono text-xs px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200">mc.newCommand</code> 注册命令树；执行 <code class="font-mono text-xs px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200">ikland reload</code> 原地热重载配置、语言与 UI 模块，在线玩家零断连。</p>
+            </div>
+
+            <div class="p-5 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 hover:border-zinc-300 dark:hover:border-zinc-700 transition">
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-6 h-6 rounded-md bg-violet-50 dark:bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center text-xs font-bold">04</span>
+                <h3 class="font-semibold text-[15px] text-zinc-900 dark:text-white">跨插件迁移 &amp; 离线瘦身生态</h3>
+              </div>
+              <p class="text-[13.5px] leading-6 text-zinc-600 dark:text-zinc-400">配套 <code class="font-mono text-xs px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200">ikland_migrator.py</code>（支持 iLand / PLand 无损导入）与图形化领地外区块重置工具，一站式搞定开服运维。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modular Architecture -->
+        <div id="ov-arch" class="space-y-3">
+          <h2 class="text-xl font-bold tracking-tight text-zinc-900 dark:text-white">模块化目录架构</h2>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400">全部代码拆分为 10 个职责清晰的业务模块，入口通过原生 V8 上下文顺序挂载，既支持按模块维护，又保持与旧版 100% 兼容。</p>
+          <div class="code-window">
+            <div class="code-header">
+              <div class="code-dots"><span class="bg-red-500/80"></span><span class="bg-amber-500/80"></span><span class="bg-emerald-500/80"></span></div>
+              <span class="text-[11px] font-mono text-zinc-400">plugins/IKLand/</span>
+            </div>
+            <pre class="p-4 text-[12.5px] leading-6 font-mono text-zinc-200 overflow-x-auto"><code>plugins/IKLand/
+├── manifest.json                   # LeviLamina 清单 (type: lse-nodejs)
+├── index.js                        # 主入口：按序挂载 10 个领域模块
+├── lang/zh_CN.json                 # 422 条全量语言包（支持颜色代码与热重载）
+└── src/
+    ├── core/config.js              # 默认配置、i18n 引擎与权限组定义
+    ├── core/uiThemeAndHelpers.js   # 表单封装、颜色代码保留与通用工具
+    ├── storage/database.js         # Schema v2 分键 LevelDB + Proxy O(1) 脏写
+    ├── services/landAndPerm.js     # 领地 CRUD、O(1) 区块索引与 65 项权限判定
+    ├── services/teleportAndManage.js # 极速固定点传送、地标、飞行与粒子可视化
+    ├── events/worldListeners.js    # 32 项世界保护事件监听与 O(1) 快速短路
+    ├── ui/mainAndFastMenus.js      # 主菜单、我的领地与快捷管理面板
+    ├── ui/sublandFlightMemberMenus.js # 子领地、飞行、成员/黑名单/申请表单
+    ├── ui/adminAndPlazaMenus.js    # 管理员控制台、僵尸领地清理与公共广场
+    └── commands/routerAndBoot.js   # /land 真命令树、ikland reload 与 83 API 导出</code></pre>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div id="ov-quick" class="grid sm:grid-cols-2 gap-3 pt-2">
+          <button type="button" data-jump="migration" class="group text-left p-4 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 hover:border-indigo-400/70 dark:hover:border-indigo-500/60 transition flex items-center justify-between">
+            <div>
+              <div class="text-sm font-semibold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">从 iLand / PLand 迁移数据</div>
+              <div class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">一键转换其它领地插件数据并写入 IKLand</div>
+            </div>
+            <span class="text-zinc-400 group-hover:translate-x-0.5 transition">→</span>
+          </button>
+          <button type="button" data-jump="chunkreset" class="group text-left p-4 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 hover:border-indigo-400/70 dark:hover:border-indigo-500/60 transition flex items-center justify-between">
+            <div>
+              <div class="text-sm font-semibold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">领地外区块重置工具</div>
+              <div class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">桌面图形界面一键瘦身存档，保护全部领地</div>
+            </div>
+            <span class="text-zinc-400 group-hover:translate-x-0.5 transition">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 2: INSTALL ==================== -->
+      <section data-doc-section="install" class="doc-section hidden space-y-10">
+        <div class="space-y-3 pb-7 border-b border-zinc-200/80 dark:border-zinc-800/80">
+          <div class="text-xs font-medium text-indigo-600 dark:text-indigo-400">入门指南</div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white">安装部署与原地热更新</h1>
+          <p class="text-[15px] leading-7 text-zinc-600 dark:text-zinc-400">3 分钟完成 IKLand v3.0.0 部署，支持从单文件旧版 ZXland 无损自动升级。</p>
+        </div>
+
+        <div id="inst-prereq" class="space-y-3">
+          <h2 class="text-xl font-bold text-zinc-900 dark:text-white">环境与前置依赖</h2>
+          <div class="overflow-hidden rounded-xl border border-zinc-200/80 dark:border-zinc-800/80">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-zinc-50 dark:bg-zinc-900/70 text-xs font-semibold text-zinc-500 dark:text-zinc-400 border-b border-zinc-200/80 dark:border-zinc-800/80">
+                <tr><th class="px-4 py-3">依赖组件</th><th class="px-4 py-3">状态</th><th class="px-4 py-3">说明</th></tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200/70 dark:divide-zinc-800/70">
+                <tr><td class="px-4 py-3 font-medium">LeviLamina (BDS)</td><td class="px-4 py-3"><span class="px-2 py-0.5 text-xs rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">必需</span></td><td class="px-4 py-3 text-zinc-600 dark:text-zinc-400">基岩版服务端模组加载器</td></tr>
+                <tr><td class="px-4 py-3 font-medium font-mono text-xs">legacy-script-engine-nodejs</td><td class="px-4 py-3"><span class="px-2 py-0.5 text-xs rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">必需</span></td><td class="px-4 py-3 text-zinc-600 dark:text-zinc-400">Node.js 脚本引擎（manifest 中已声明依赖）</td></tr>
+                <tr><td class="px-4 py-3 font-medium">LLMoney / 计分板经济</td><td class="px-4 py-3"><span class="px-2 py-0.5 text-xs rounded-full bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">可选</span></td><td class="px-4 py-3 text-zinc-600 dark:text-zinc-400">可在 <code class="font-mono text-xs">config.json</code> 自由切换经济模式</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="inst-steps" class="space-y-4">
+          <h2 class="text-xl font-bold text-zinc-900 dark:text-white">三步快速部署</h2>
+          <ol class="space-y-4 text-sm text-zinc-600 dark:text-zinc-400">
+            <li class="flex gap-3.5">
+              <span class="w-6 h-6 rounded-full bg-zinc-900 dark:bg-indigo-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <div class="space-y-1">
+                <div class="font-semibold text-zinc-900 dark:text-white">解压插件包至 plugins 目录</div>
+                <p>将 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">IKLand-v3.0.0.zip</code> 解压，确保最终路径为 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">plugins/IKLand/manifest.json</code>。</p>
+              </div>
+            </li>
+            <li class="flex gap-3.5">
+              <span class="w-6 h-6 rounded-full bg-zinc-900 dark:bg-indigo-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <div class="space-y-1">
+                <div class="font-semibold text-zinc-900 dark:text-white">启动服务器自动初始化</div>
+                <p>首次启动会自动生成 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">plugins/IKLand/config.json</code>、<code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">lang/zh_CN.json</code> 以及 Schema v2 LevelDB 数据库。</p>
+              </div>
+            </li>
+            <li class="flex gap-3.5">
+              <span class="w-6 h-6 rounded-full bg-zinc-900 dark:bg-indigo-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <div class="space-y-1">
+                <div class="font-semibold text-zinc-900 dark:text-white">在控制台授予领地管理员</div>
+                <p>在 BDS 控制台执行 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">ikland op add 你的游戏名</code>（离线玩家也可直接填 XUID），随后游戏内输入 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">/land admin</code> 即可打开控制台。</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div id="inst-reload" class="space-y-3">
+          <h2 class="text-xl font-bold text-zinc-900 dark:text-white">原地热更新机制（避免掉线）</h2>
+          <div class="p-4 rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50/70 dark:bg-amber-500/10 text-sm text-amber-900 dark:text-amber-200 leading-6">
+            <strong>请勿在有玩家在线时使用 <code class="font-mono text-xs">ll reload IKLand</code>：</strong> BDS 引擎在动态卸载并重新注册命令树时，会导致在线客户端触发 <code class="font-mono text-xs">Command version mismatch</code>。
+          </div>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400">修改了配置、语言文件或 UI/传送模块代码后，直接执行下方原地热重载指令即可即时生效且零断连：</p>
+          <div class="code-window">
+            <div class="code-header">
+              <div class="code-dots"><span class="bg-red-500/80"></span><span class="bg-amber-500/80"></span><span class="bg-emerald-500/80"></span></div>
+              <button type="button" data-copy="ikland reload" class="copy-btn text-xs text-zinc-400 hover:text-white transition">复制</button>
+            </div>
+            <pre class="p-4 text-[13px] font-mono text-emerald-300 overflow-x-auto"><code># BDS 控制台执行（或领地管理员在游戏内输入 /land reload）
+ikland reload</code></pre>
+          </div>
+        </div>
+
+        <div id="inst-upgrade" class="space-y-3">
+          <h2 class="text-xl font-bold text-zinc-900 dark:text-white">从旧版 ZXland 无损升级</h2>
+          <p class="text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+            移除旧单文件 <code class="font-mono text-xs px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">ZXland.js</code>，保留原有数据目录。IKLand v3.0.0 启动时会自动检测旧版 JSON / Schema v1 单键库，自动完成分键迁移，并同步修复历史 10 位秒级时间戳（解决僵尸领地误显示 1970 年的问题）。
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 3: COMMANDS ==================== -->
+      <section data-doc-section="commands" class="doc-section hidden space-y-6">
+        <div class="space-y-3 pb-6 border-b border-zinc-200/80 dark:border-zinc-800/80">
+          <div class="text-xs font-medium text-indigo-600 dark:text-indigo-400">核心功能</div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white">全量指令手册</h1>
+          <p class="text-[15px] leading-7 text-zinc-600 dark:text-zinc-400">收录全部 28 组（含别名共 38 个）游戏内 <code class="font-mono text-xs px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">/land</code> 子指令及 BDS 控制台运维指令，点击指令即可复制。</p>
+        </div>
+
+        <div id="cmd-filter" class="space-y-3">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input id="cmdSearchInput" type="text" placeholder="按指令名、别名或功能关键词筛选..." class="flex-1 h-10 px-3.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500">
+            <span id="cmdCountBadge" class="inline-flex items-center px-3 h-10 rounded-lg bg-zinc-100 dark:bg-zinc-900 text-xs font-mono text-zinc-500 dark:text-zinc-400 shrink-0">共 28 组</span>
+          </div>
+          <div id="cmdCatPills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div id="cmd-table" class="overflow-x-auto rounded-xl border border-zinc-200/80 dark:border-zinc-800/80">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-zinc-50/90 dark:bg-zinc-900/70 text-[12px] font-semibold text-zinc-500 dark:text-zinc-400 border-b border-zinc-200/80 dark:border-zinc-800/80">
+              <tr>
+                <th class="px-4 py-3 whitespace-nowrap">指令语法</th>
+                <th class="px-4 py-3 whitespace-nowrap">分类 / 权限</th>
+                <th class="px-4 py-3">功能说明</th>
+              </tr>
+            </thead>
+            <tbody id="cmdTableBody" class="divide-y divide-zinc-200/70 dark:divide-zinc-800/70 text-[13.5px]"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 4: PERMISSIONS ==================== -->
+      <section data-doc-section="permissions" class="doc-section hidden space-y-6">
+        <div class="space-y-3 pb-6 border-b border-zinc-200/80 dark:border-zinc-800/80">
+          <div class="text-xs font-medium text-indigo-600 dark:text-indigo-400">核心功能</div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white">权限与世界保护矩阵</h1>
+          <p class="text-[15px] leading-7 text-zinc-600 dark:text-zinc-400">完整覆盖 22 项基础权限、11 项细分回退权限与 32 项世界保护开关（总计 65 项），支持按领地、按权限组及按单个成员精细控制。</p>
+        </div>
+
+        <div id="perm-tabs" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="inline-flex p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800">
+            <button type="button" data-perm-tab="base" class="perm-tab-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm transition">基础权限 (22)</button>
+            <button type="button" data-perm-tab="detail" class="perm-tab-btn px-3 py-1.5 rounded-md text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition">细分权限 (11)</button>
+            <button type="button" data-perm-tab="prot" class="perm-tab-btn px-3 py-1.5 rounded-md text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition">世界保护 (32)</button>
+          </div>
+          <input id="permSearchInput" type="text" placeholder="筛选权限键名或说明..." class="sm:w-60 h-9 px-3 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-zinc-200/80 dark:border-zinc-800/80">
+          <table class="w-full text-left border-collapse text-[13.5px]">
+            <thead class="bg-zinc-50/90 dark:bg-zinc-900/70 text-[12px] font-semibold text-zinc-500 dark:text-zinc-400 border-b border-zinc-200/80 dark:border-zinc-800/80">
+              <tr>
+                <th class="px-4 py-3">配置键名 (Key)</th>
+                <th class="px-4 py-3">中文含义</th>
+                <th class="px-4 py-3">默认值 / 回退规则</th>
+              </tr>
+            </thead>
+            <tbody id="permTableBody" class="divide-y divide-zinc-200/70 dark:divide-zinc-800/70"></tbody>
+          </table>
+        </div>
+
+        <div id="perm-groups" class="p-5 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/60 dark:bg-zinc-900/40 space-y-2">
+          <h2 class="text-sm font-bold text-zinc-900 dark:text-white">内置权限组层级</h2>
+          <p class="text-xs leading-6 text-zinc-600 dark:text-zinc-400">
+            <code class="font-mono px-1.5 py-0.5 rounded bg-white dark:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700">visitor</code>（访客）→
+            <code class="font-mono px-1.5 py-0.5 rounded bg-white dark:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700">member</code>（普通成员）→
+            <code class="font-mono px-1.5 py-0.5 rounded bg-white dark:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700">vip</code>（高级成员）→
+            <code class="font-mono px-1.5 py-0.5 rounded bg-white dark:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700">admin</code>（领地管理）。领主与领地 OP 始终拥有全部权限。
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 5: I18N ==================== -->
+      <section data-doc-section="i18n" class="doc-section hidden space-y-8">
+        <div class="space-y-3 pb-6 border-b border-zinc-200/80 dark:border-zinc-800/80">
+          <div class="text-xs font-medium text-indigo-600 dark:text-indigo-400">核心功能</div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white">多语言与 UI 文案自定义</h1>
+          <p class="text-[15px] leading-7 text-zinc-600 dark:text-zinc-400">无需修改一行源码。IKLand 自动提取并导出全部 422 条表单标题、按钮文本与聊天提示至 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">lang/zh_CN.json</code>。</p>
+        </div>
+
+        <div id="i18n-struct" class="grid sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80">
+            <div class="text-xs font-mono text-indigo-600 dark:text-indigo-400">formTitles</div>
+            <div class="text-2xl font-bold mt-1">77 条</div>
+            <div class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">全部 Simple / Custom / Modal 表单标题</div>
+          </div>
+          <div class="p-4 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80">
+            <div class="text-xs font-mono text-emerald-600 dark:text-emerald-400">buttons</div>
+            <div class="text-2xl font-bold mt-1">134 条</div>
+            <div class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">全部菜单按钮主副标题与图标文案</div>
+          </div>
+          <div class="p-4 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80">
+            <div class="text-xs font-mono text-amber-600 dark:text-amber-400">prompts</div>
+            <div class="text-2xl font-bold mt-1">211 条</div>
+            <div class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">全部聊天通知、错误警告与交互提示</div>
+          </div>
+        </div>
+
+        <div id="i18n-color" class="space-y-3">
+          <h2 class="text-xl font-bold text-zinc-900 dark:text-white">保留原版颜色代码与自定义示例</h2>
+          <p class="text-sm leading-6 text-zinc-600 dark:text-zinc-400">未修改的条目会直接走源码原生彩色输出（零额外性能开销）；当你在 <code class="font-mono text-xs">zh_CN.json</code> 中修改任意值时，可自由使用 Minecraft <code class="font-mono text-xs">§</code> 颜色代码（如 <code class="font-mono text-xs">§b</code>、<code class="font-mono text-xs">§l</code>、<code class="font-mono text-xs">§e</code>）。</p>
+          <div class="code-window">
+            <div class="code-header">
+              <div class="code-dots"><span class="bg-red-500/80"></span><span class="bg-amber-500/80"></span><span class="bg-emerald-500/80"></span></div>
+              <span class="text-[11px] font-mono text-zinc-400">plugins/IKLand/lang/zh_CN.json</span>
+            </div>
+            <pre class="p-4 text-[12.5px] leading-6 font-mono text-zinc-200 overflow-x-auto"><code>{
+  "formTitles": {
+    "IKLand 领地主菜单": "§l§b✦ 星辰领地 · 主菜单 ✦"
+  },
+  "buttons": {
+    "创建新领地": "§l§a✚ 圈占新领地
+§r§7使用木斧划定 A / B 两点"
+  },
+  "prompts": {
+    "传送已取消": "§c[传送提示] 目标位置暂无安全落脚点"
+  }
+}</code></pre>
+          </div>
+        </div>
+
+        <div id="i18n-reload" class="p-4 rounded-xl border border-indigo-200/80 dark:border-indigo-500/30 bg-indigo-50/50 dark:bg-indigo-500/10 text-sm text-indigo-900 dark:text-indigo-200">
+          保存 <code class="font-mono text-xs">zh_CN.json</code> 后，在控制台输入 <code class="font-mono text-xs font-semibold">ikland reload</code> 即可实时刷新全部表单与提示语，无需重启服务器。
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 6: MIGRATION (NEW) ==================== -->
+      <section data-doc-section="migration" class="doc-section hidden space-y-8">
+        <div class="space-y-3 pb-6 border-b border-zinc-200/80 dark:border-zinc-800/80">
+          <div class="inline-flex items-center gap-2 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+            <span>生态工具</span>
+            <span class="px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-500/15 text-[10px] font-semibold">NEW</span>
+          </div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white">跨插件领地数据迁移工具</h1>
+          <p class="text-[15px] leading-7 text-zinc-600 dark:text-zinc-400">
+            使用独立 Python 脚本 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">ikland_migrator.py</code>，将 <span class="font-medium text-zinc-900 dark:text-zinc-200">iLand</span>、<span class="font-medium text-zinc-900 dark:text-zinc-200">PLand</span> 或其它常见 JSON 领地插件的数据无损转换为 IKLand v3.0.0 标准格式，并支持直接写入 Schema v2 分键数据库。
+          </p>
+        </div>
+
+        <div id="mig-support" class="space-y-3">
+          <h2 class="text-xl font-bold text-zinc-900 dark:text-white">支持的源插件格式</h2>
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 space-y-1.5">
+              <div class="font-semibold text-sm text-zinc-900 dark:text-white">iLand</div>
+              <p class="text-xs leading-5 text-zinc-500 dark:text-zinc-400">原生解析 <code class="font-mono">land.json</code> 与可选 <code class="font-mono">owner.json</code>，自动还原领主 XUID、2D/3D 范围、传送点与信任成员。</p>
+            </div>
+            <div class="p-4 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 space-y-1.5">
+              <div class="font-semibold text-sm text-zinc-900 dark:text-white">PLand</div>
+              <p class="text-xs leading-5 text-zinc-500 dark:text-zinc-400">兼容 <a href="https://levimc.org/zh-Hans/mods/github.com/IceBlcokMC/PLand/" target="_blank" rel="noopener" class="text-indigo-600 dark:text-indigo-400 hover:underline">PLand</a> 导出的领地 JSON 结构（含 <code class="font-mono">start_position / end_position</code> 与成员表）。</p>
+            </div>
+            <div class="p-4 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 space-y-1.5">
+              <div class="font-semibold text-sm text-zinc-900 dark:text-white">通用 JSON (auto)</div>
+              <p class="text-xs leading-5 text-zinc-500 dark:text-zinc-400">自动识别 <code class="font-mono">pos1/pos2</code>、<code class="font-mono">min/max</code>、<code class="font-mono">x1~z2</code> 等常见坐标命名，零改代码即可转换自研或小众领地插件。</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="mig-usage" class="space-y-3">
+          <h2 class="text-xl font-bold text-zinc-900 dark:text-white">命令行转换与直写示例</h2>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400">默认仅导出为 IKLand 标准备份 JSON（纯 Python 标准库即可运行，无需装依赖）；若需直接合并进 <code class="font-mono text-xs">plugins/IKLand/data</code> 分键库，加上 <code class="font-mono text-xs">--write-db</code>（需安装 <code class="font-mono text-xs">amulet-leveldb</code>）。</p>
+          <div class="code-window">
+            <div class="code-header">
+              <div class="code-dots"><span class="bg-red-500/80"></span><span class="bg-amber-500/80"></span><span class="bg-emerald-500/80"></span></div>
+              <button type="button" data-copy="py ikland_migrator.py --source auto --input ./other_lands.json --output ./ikland_imported.json --write-db ./plugins/IKLand/data" class="copy-btn text-xs text-zinc-400 hover:text-white transition">复制示例</button>
+            </div>
+            <pre class="p-4 text-[12.5px] leading-6 font-mono text-zinc-200 overflow-x-auto"><code># 1. 从 iLand 转换为 IKLand 标准备份 JSON
+py ikland_migrator.py --source iland --input ./iLand/data/land.json --owner-map ./iLand/data/owner.json --output ./ikland_imported.json
+
+# 2. 从 PLand 导出 JSON 转换
+py ikland_migrator.py --source pland --input ./pland_export.json --output ./ikland_imported.json
+
+# 3. 自动识别格式 + 直接安全合并进 IKLand Schema v2 数据库（停服后执行）
+py ikland_migrator.py --source auto --input ./other_lands.json --output ./ikland_imported.json --write-db ./plugins/IKLand/data</code></pre>
+          </div>
+        </div>
+
+        <div id="mig-mapping" class="space-y-3">
+          <h2 class="text-xl font-bold text-zinc-900 dark:text-white">字段映射与安全保障</h2>
+          <div class="overflow-hidden rounded-xl border border-zinc-200/80 dark:border-zinc-800/80">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-zinc-50 dark:bg-zinc-900/70 text-xs font-semibold text-zinc-500 dark:text-zinc-400 border-b border-zinc-200/80 dark:border-zinc-800/80">
+                <tr><th class="px-4 py-3">转换环节</th><th class="px-4 py-3">自动处理策略</th></tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200/70 dark:divide-zinc-800/70 text-[13.5px]">
+                <tr><td class="px-4 py-3 font-medium">坐标归一化</td><td class="px-4 py-3 text-zinc-600 dark:text-zinc-400">自动整理 <code class="font-mono text-xs">min &lt;= max</code>、识别 2D/3D 领地，并自动校验 <code class="font-mono text-xs">teleportPos</code> 位于领地内部。</td></tr>
+                <tr><td class="px-4 py-3 font-medium">权限与保护补全</td><td class="px-4 py-3 text-zinc-600 dark:text-zinc-400">保留源插件已有访客开关与成员列表，自动补齐 IKLand v3.0.0 全部 22 项权限与 32 项保护默认值。</td></tr>
+                <tr><td class="px-4 py-3 font-medium">写入前自动备份</td><td class="px-4 py-3 text-zinc-600 dark:text-zinc-400">启用 <code class="font-mono text-xs">--write-db</code> 时会自动整目录备份原数据库为 <code class="font-mono text-xs">data_backup_时间戳</code>，且仅增量合并新领地、不覆盖旧数据。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 7: CHUNK RESET ==================== -->
+      <section data-doc-section="chunkreset" class="doc-section hidden space-y-8">
+        <div class="space-y-3 pb-6 border-b border-zinc-200/80 dark:border-zinc-800/80">
+          <div class="text-xs font-medium text-indigo-600 dark:text-indigo-400">生态工具</div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white">离线领地外区块重置工具</h1>
+          <p class="text-[15px] leading-7 text-zinc-600 dark:text-zinc-400">停服后一键清理全服「领地范围外」的荒野探索区块并压缩 LevelDB，让旧存档秒瘦身、新版本地形原地重生，同时 100% 保护所有玩家领地建筑。</p>
+        </div>
+
+        <div id="cr-gui" class="space-y-3">
+          <h2 class="text-xl font-bold text-zinc-900 dark:text-white">桌面图形界面版（推荐腐竹使用）</h2>
+          <p class="text-sm leading-6 text-zinc-600 dark:text-zinc-400">运行 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">ikland_chunk_reset_gui.py</code>（内置 Python tkinter，免装界面库）：可视化选择存档 <code class="font-mono text-xs">db/</code> 目录与 IKLand 数据库，勾选主世界/下界/末地，设置领地外延保护缓冲区块（默认 2 区块），先点击「模拟扫描」查看精确删除量，确认无误再执行真正清理。</p>
+        </div>
+
+        <div id="cr-exe" class="space-y-3">
+          <h2 class="text-xl font-bold text-zinc-900 dark:text-white">打包为独立 Windows EXE</h2>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400">依赖 <a href="https://pypi.org/project/amulet-leveldb/" target="_blank" rel="noopener" class="text-indigo-600 dark:text-indigo-400 hover:underline">amulet-leveldb</a> 读写 Mojang Zlib LevelDB，一行命令即可打包为单文件绿色版 <code class="font-mono text-xs">.exe</code> 分发给腐竹：</p>
+          <div class="code-window">
+            <div class="code-header">
+              <div class="code-dots"><span class="bg-red-500/80"></span><span class="bg-amber-500/80"></span><span class="bg-emerald-500/80"></span></div>
+              <button type="button" data-copy="pip install amulet-leveldb pyinstaller &amp;&amp; pyinstaller --onefile --windowed --name IKLand区块重置工具 ikland_chunk_reset_gui.py" class="copy-btn text-xs text-zinc-400 hover:text-white transition">复制命令</button>
+            </div>
+            <pre class="p-4 text-[12.5px] leading-6 font-mono text-zinc-200 overflow-x-auto"><code>pip install amulet-leveldb pyinstaller
+pyinstaller --onefile --windowed --name IKLand区块重置工具 ikland_chunk_reset_gui.py</code></pre>
+          </div>
+        </div>
+
+        <div id="cr-safety" class="p-4 rounded-xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50/60 dark:bg-emerald-500/10 text-sm text-emerald-900 dark:text-emerald-200 leading-6">
+          <strong>三重防误删机制：</strong>① 默认锁定模拟模式；② 真正执行前强制二次确认；③ 清理完毕自动执行 <code class="font-mono text-xs">compact()</code> 物理压缩并还原安全锁状态。
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 8: DEVELOPER API ==================== -->
+      <section data-doc-section="api" class="doc-section hidden space-y-8">
+        <div class="space-y-3 pb-6 border-b border-zinc-200/80 dark:border-zinc-800/80">
+          <div class="text-xs font-medium text-indigo-600 dark:text-indigo-400">开发者文档</div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white">开发者 API 参考 (83)</h1>
+          <p class="text-[15px] leading-7 text-zinc-600 dark:text-zinc-400">
+            IKLand 通过 LSE 原生跨插件导出机制在命名空间 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">"ZXland"</code> 下暴露了 83 个函数（100% 兼容历史附属插件）。点击任意接口即可复制 <code class="font-mono text-xs">ll.imports</code> 导入代码。
+          </p>
+        </div>
+
+        <div id="api-quickstart" class="space-y-3">
+          <h2 class="text-xl font-bold text-zinc-900 dark:text-white">快速接入示例</h2>
+          <div class="code-window">
+            <div class="code-header">
+              <div class="code-dots"><span class="bg-red-500/80"></span><span class="bg-amber-500/80"></span><span class="bg-emerald-500/80"></span></div>
+              <button type="button" data-copy='const getLandAt = ll.imports("ZXland", "getLandAt");&#10;const hasPermission = ll.imports("ZXland", "hasPermission");&#10;&#10;mc.listen("onUseItem", (pl) =&gt; {&#10;  const p = pl.blockPos;&#10;  const land = getLandAt(p.x, p.y, p.z, p.dimid);&#10;  if (land &amp;&amp; !hasPermission(land.id, pl.xuid, "itemUse")) {&#10;    pl.tell("§c你没有权限在此领地使用该物品");&#10;    return false;&#10;  }&#10;});' class="copy-btn text-xs text-zinc-400 hover:text-white transition">复制代码</button>
+            </div>
+            <pre class="p-4 text-[12.5px] leading-6 font-mono text-zinc-200 overflow-x-auto"><code>const getLandAt = ll.imports("ZXland", "getLandAt");
+const hasPermission = ll.imports("ZXland", "hasPermission");
+
+mc.listen("onUseItem", (pl) =&gt; {
+  const p = pl.blockPos;
+  const land = getLandAt(p.x, p.y, p.z, p.dimid);
+  if (land &amp;&amp; !hasPermission(land.id, pl.xuid, "itemUse")) {
+    pl.tell("§c你没有权限在此领地使用该物品");
+    return false;
+  }
+});</code></pre>
+          </div>
+        </div>
+
+        <div id="api-explorer" class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h2 class="text-xl font-bold text-zinc-900 dark:text-white">全部 83 个导出接口</h2>
+            <span id="apiCountBadge" class="text-xs font-mono text-zinc-500 dark:text-zinc-400">显示 83 / 83</span>
+          </div>
+          <input id="apiSearchInput" type="text" placeholder="搜索 API 名称、参数或用途（例如 getLandAt、createLand、fly）..." class="w-full h-10 px-3.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500">
+          <div id="apiCatPills" class="flex flex-wrap gap-1.5"></div>
+          <div id="apiGrid" class="divide-y divide-zinc-200/80 dark:divide-zinc-800/80 border border-zinc-200/80 dark:border-zinc-800/80 rounded-xl overflow-hidden bg-white dark:bg-zinc-900/30"></div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 9: DEPLOY ==================== -->
+      <section data-doc-section="deploy" class="doc-section hidden space-y-8">
+        <div class="space-y-3 pb-6 border-b border-zinc-200/80 dark:border-zinc-800/80">
+          <div class="text-xs font-medium text-indigo-600 dark:text-indigo-400">开发者文档</div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white">发布到 GitHub Pages</h1>
+          <p class="text-[15px] leading-7 text-zinc-600 dark:text-zinc-400">本文档为纯单文件静态 HTML，零构建依赖，3 步即可免费托管为你的插件官网。</p>
+        </div>
+
+        <ol id="dep-steps" class="space-y-4 text-sm text-zinc-600 dark:text-zinc-400">
+          <li class="flex gap-3.5">
+            <span class="w-6 h-6 rounded-full bg-zinc-900 dark:bg-indigo-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <div>在 GitHub 新建公开仓库（例如 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">IKLand-Docs</code>）。</div>
+          </li>
+          <li class="flex gap-3.5">
+            <span class="w-6 h-6 rounded-full bg-zinc-900 dark:bg-indigo-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <div>将本页面保存并重命名为 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">index.html</code>，上传到仓库根目录。</div>
+          </li>
+          <li class="flex gap-3.5">
+            <span class="w-6 h-6 rounded-full bg-zinc-900 dark:bg-indigo-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <div>打开仓库 <strong>Settings → Pages</strong>，将 Source 设为 <strong>Deploy from a branch (main / root)</strong> 并保存，1 分钟后即可通过 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">https://你的用户名.github.io/IKLand-Docs/</code> 访问。</div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Bottom Prev / Next Pager -->
+      <div id="docPager" class="mt-14 pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 grid grid-cols-2 gap-4"></div>
+
+    </div>
+  </main>
+
+  <!-- Right Sticky TOC Rail -->
+  <aside class="hidden xl:block w-56 shrink-0 py-12 pr-6">
+    <div class="sticky top-24 space-y-4">
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">本页目录</div>
+      <ul id="rightTocList" class="space-y-2 text-[13px] border-l border-zinc-200/80 dark:border-zinc-800/80 pl-3.5"></ul>
+      <div class="pt-4 border-t border-zinc-200/80 dark:border-zinc-800/80 space-y-2 text-xs text-zinc-500 dark:text-zinc-400">
+        <button type="button" id="tocSearchShortcut" class="w-full text-left hover:text-indigo-600 dark:hover:text-indigo-400 transition flex items-center justify-between">
+          <span>全局快速搜索</span>
+          <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">Ctrl K</kbd>
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- Global Search Modal (Ctrl + K) -->
+<div id="searchModal" class="fixed inset-0 z-50 hidden items-start justify-center pt-[12vh] px-4 bg-zinc-950/50 backdrop-blur-xs">
+  <div class="w-full max-w-xl rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden">
+    <div class="flex items-center gap-3 px-4 py-3 border-b border-zinc-200 dark:border-zinc-800">
+      <svg class="w-4 h-4 text-zinc-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="globalSearchInput" type="text" placeholder="搜索指令、权限、83 个开发者 API 或文档章节..." class="w-full bg-transparent text-sm text-zinc-900 dark:text-white focus:outline-none">
+      <button id="closeSearchModalBtn" type="button" class="text-[11px] font-mono px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200">ESC</button>
+    </div>
+    <div id="globalSearchResults" class="max-h-[55vh] overflow-y-auto divide-y divide-zinc-100 dark:divide-zinc-800/80"></div>
+  </div>
+</div>
+
+<!-- Subtle Toast -->
+<div id="toast" class="fixed bottom-6 right-6 z-50 px-3.5 py-2 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-all duration-200 translate-y-2"></div>
+
+<script>
+const COMMANDS_DATA = [{"cmd": "/land", "alias": "/land gui", "cat": "基础菜单", "perm": "所有人", "desc": "打开 IKLand 主菜单表单（创建、我的领地、快捷管理、公共广场、帮助）"}, {"cmd": "/land new", "alias": "木斧工具", "cat": "选区圈地", "perm": "所有人", "desc": "领取领地选区木斧工具（左键设 A 点清空旧 B 点，右键设 B 点弹创建表单）"}, {"cmd": "/land pos1", "alias": "/land z1", "cat": "选区圈地", "perm": "所有人", "desc": "将当前脚下坐标设为选区第一点 (A 点)"}, {"cmd": "/land pos2", "alias": "/land z2", "cat": "选区圈地", "perm": "所有人", "desc": "将当前脚下坐标设为选区第二点 (B 点)"}, {"cmd": "/land create [名称]", "alias": "/land buy, /land ok, /land confirm", "cat": "选区圈地", "perm": "所有人", "desc": "根据当前 A/B 选区打开购买确认或直接创建领地"}, {"cmd": "/land cancel", "alias": "/land giveup", "cat": "选区圈地", "perm": "所有人", "desc": "取消当前未完成的领地选区并关闭选区粒子预览"}, {"cmd": "/land list", "alias": "/land my", "cat": "领地管理", "perm": "所有人", "desc": "打开「我的领地」列表（含自有领地与参与领地，支持分页与关键词搜索）"}, {"cmd": "/land info", "alias": "-", "cat": "领地管理", "perm": "所有人", "desc": "查看当前脚下所在领地的详细信息（领主、范围、权限组、访问统计）"}, {"cmd": "/land mgr", "alias": "/land set", "cat": "领地管理", "perm": "领主/管理", "desc": "打开当前所在领地的快捷管理面板（集成范围/子领地/权限/成员/地标/飞行）"}, {"cmd": "/land delete", "alias": "-", "cat": "领地管理", "perm": "领主/OP", "desc": "删除或自回收当前领地（若开启自回收则按比例自动退还金币）"}, {"cmd": "/land show", "alias": "/land vis, /land visualize", "cat": "领地管理", "perm": "所有人", "desc": "开启/关闭当前领地或选区的粒子边界可视化显示"}, {"cmd": "/land tp <名称|ID>", "alias": "/land teleport", "cat": "传送地标", "perm": "有传送权限", "desc": "极速固定点传送到目标领地（附带 4 秒缓降保护；历史异常坐标自动安全校准）"}, {"cmd": "/land tp set", "alias": "-", "cat": "传送地标", "perm": "领主/管理", "desc": "将当前脚下精确位置设为当前领地的固定传送点"}, {"cmd": "/land warp <地标名>", "alias": "-", "cat": "传送地标", "perm": "公开/成员", "desc": "快速传送到指定领地地标（附带 4 秒缓降保护）"}, {"cmd": "/land perm", "alias": "/land permission", "cat": "成员权限", "perm": "领主/管理", "desc": "打开当前领地的访客默认权限与细分权限设置界面"}, {"cmd": "/land protect", "alias": "-", "cat": "成员权限", "perm": "领主/管理", "desc": "打开当前领地的 29 项世界与环境保护开关菜单"}, {"cmd": "/land members", "alias": "-", "cat": "成员权限", "perm": "领主/管理", "desc": "打开当前领地成员管理、黑名单、邀请与加入申请审批菜单"}, {"cmd": "/land add <玩家名>", "alias": "/land invite", "cat": "成员权限", "perm": "领主/管理", "desc": "添加成员或发送领地邀请（支持通过 XUID 数据库添加离线玩家）"}, {"cmd": "/land remove <玩家名>", "alias": "/land kick", "cat": "成员权限", "perm": "领主/管理", "desc": "从当前领地移除指定成员"}, {"cmd": "/land fly", "alias": "-", "cat": "特色玩法", "perm": "领主/成员", "desc": "打开当前领地的共享飞行开关与飞行时长购买菜单"}, {"cmd": "/land plaza", "alias": "/land square", "cat": "公共广场", "perm": "所有人", "desc": "打开公共领地广场（按分类筛选、点赞/访问排序、搜索、留言板与一键传送）"}, {"cmd": "/land help", "alias": "-", "cat": "基础菜单", "perm": "所有人", "desc": "在聊天栏查看完整玩家指令帮助"}, {"cmd": "/land admin", "alias": "-", "cat": "管理员", "perm": "领地管理员", "desc": "打开管理员控制台（全服领地管理、备份设置、僵尸领地审查清理、全局配置）"}, {"cmd": "/land reload", "alias": "控制台: ikland reload", "cat": "管理员", "perm": "领地管理员", "desc": "原地热更新 config.json、语言文件与 UI/传送模块（不触发 Command version mismatch）"}, {"cmd": "ikland op add <玩家名|XUID>", "alias": "zxland op add", "cat": "控制台", "perm": "BDS 控制台", "desc": "授予指定玩家领地管理员权限（支持在线名、历史离线名或直接填 XUID）"}, {"cmd": "ikland op remove <玩家名|XUID>", "alias": "zxland op remove", "cat": "控制台", "perm": "BDS 控制台", "desc": "移除指定玩家的领地管理员权限"}, {"cmd": "ikland op list", "alias": "zxland op list", "cat": "控制台", "perm": "BDS 控制台", "desc": "列出当前全部领地管理员（自动解析离线玩家名与 XUID）"}, {"cmd": "ikland reload", "alias": "-", "cat": "控制台", "perm": "BDS 控制台", "desc": "原地热刷新配置、zh_CN.json 语言包与 4 个业务/表单模块，在线玩家零断连"}];
+const APIS_DATA = [["查询与定位", "getLandAt", "x, y, z, dimid", "查询指定坐标所属领地（O(1) 区块索引，重叠时优先返回子领地）"], ["查询与定位", "getLandInfo", "landId", "根据领地 ID 获取完整领地数据对象"], ["查询与定位", "getLandSummary", "landId", "获取领地摘要信息（名称、领主、面积、创建时间、是否含子领地等）"], ["查询与定位", "getLandIdByName", "landName, ownerXuid", "按领地名称（可选限定领主 XUID）查找领地 ID"], ["查询与定位", "getPlayerLands", "xuid", "获取指定玩家拥有的全部领地 ID 列表（O(1) 领主索引）"], ["查询与定位", "getPlayerTrustedLands", "xuid", "获取玩家拥有或作为成员参与的全部领地列表"], ["查询与定位", "getAllLands", "", "获取全服所有领地字典映射对象"], ["查询与定位", "getAllLandsList", "", "获取全服领地数组列表（适合遍历或分页展示）"], ["查询与定位", "getLandCount", "", "获取全服领地总数"], ["查询与定位", "getPlayerLandCount", "xuid", "获取指定玩家当前拥有的领地数量"], ["查询与定位", "getLandBounds", "landId", "获取领地边界坐标 {minX, maxX, minY, maxY, minZ, maxZ, dim, is2D}"], ["查询与定位", "getLandSize", "landId", "获取领地面积（2D）或体积（3D）格数"], ["查询与定位", "isPositionInLand", "x, y, z, dimid, landId", "判断指定三维坐标是否位于目标领地范围内"], ["查询与定位", "getLandsInRange", "pos, range, dimid", "查询以 pos 为中心、半径 range 格内的全部领地"], ["查询与定位", "getLandsByDimension", "dimid", "获取指定维度（0主世界 / 1下界 / 2末地）内的全部领地"], ["查询与定位", "searchLands", "keyword", "按名称或领主名模糊搜索领地"], ["领地与经济", "createLand", "ownerXuid, name, pos1, pos2, dimid, is2D", "以编程方式直接创建领地并自动写入 Schema v2 数据库与索引"], ["领地与经济", "deleteLand", "landId, operatorXuid", "删除指定领地（含其子领地树）并同步清理索引"], ["领地与经济", "renameLand", "landId, operatorXuid, newName", "重命名指定领地"], ["领地与经济", "transferLand", "landId, fromXuid, toXuid", "将领地过户转让给目标 XUID 玩家并更新领主索引"], ["领地与经济", "calculatePrice", "pos1, pos2, is2D", "按当前阶梯折扣配置计算选区建地价格"], ["领地与经济", "getLandValue", "landId", "计算领地估值与当前自回收可退金额"], ["权限与分组", "hasPermission", "landId, xuid, permission", "检查玩家在指定领地是否拥有某项权限（OP 与领主恒为 true）"], ["权限与分组", "canOperate", "landId, xuid, operation", "综合判定玩家是否可执行某项领地操作"], ["权限与分组", "getLandOwner", "landId", "获取领地所有者的 XUID"], ["权限与分组", "isOwner", "landId, xuid", "判断玩家是否为该领地所有者"], ["权限与分组", "isMember", "landId, xuid", "判断玩家是否为该领地成员"], ["权限与分组", "isLandResident", "landId, xuid", "判断玩家是否为该领地主人或成员"], ["权限与分组", "getAllPermissions", "landId", "获取领地全部默认访客权限表"], ["权限与分组", "getPermission", "landId, permission", "读取领地某项默认访客权限开关值"], ["权限与分组", "setPermission", "landId, permission, value", "修改领地某项默认访客权限开关并持久化"], ["权限与分组", "setMemberPermissionGroup", "landId, ownerXuid, memberXuid, groupName", "切换成员的权限组（visitor / member / admin / vip）"], ["权限与分组", "batchSetMemberPermissions", "landId, ownerXuid, memberXuids, permissions", "批量设置多名成员的细分权限"], ["权限与分组", "getPermissionGroups", "", "获取全部已配置的权限组列表"], ["权限与分组", "getPermissionGroupInfo", "groupName", "获取指定权限组的名称与默认权限集"], ["权限与分组", "createPermissionGroup", "ownerXuid, groupName, displayName, permissions", "注册新的自定义权限组"], ["权限与分组", "getMemberLevel", "landId, memberXuid", "获取成员在领地内的权限等级"], ["权限与分组", "setMemberLevel", "landId, memberXuid, level", "修改成员在领地内的权限等级"], ["成员与黑名单", "addMember", "landId, ownerXuid, memberXuid, memberName, permLevel", "添加领地成员（支持离线 XUID）"], ["成员与黑名单", "removeMember", "landId, ownerXuid, memberXuid", "移除指定领地成员"], ["成员与黑名单", "getMemberList", "landId", "获取领地全部成员列表"], ["成员与黑名单", "getMemberInfo", "landId, memberXuid", "获取单个成员的加入时间、权限组与细分权限详情"], ["成员与黑名单", "addToBlacklist", "landId, ownerXuid, targetXuid, targetName", "将玩家加入领地黑名单（进领地自动驱逐）"], ["成员与黑名单", "removeFromBlacklist", "landId, ownerXuid, targetXuid", "将玩家移出领地黑名单"], ["成员与黑名单", "isInBlacklist", "landId, playerXuid", "检查玩家是否处于该领地黑名单中"], ["成员与黑名单", "getBlacklist", "landId", "获取领地完整黑名单列表"], ["成员与黑名单", "sendInvitation", "fromXuid, fromName, targetName, landId", "向目标玩家发送加入领地邀请"], ["成员与黑名单", "getInvitations", "playerName", "获取某玩家收到的待处理领地邀请"], ["成员与黑名单", "acceptInvitationByXuid", "playerXuid, landId", "接受指定领地的加入邀请"], ["成员与黑名单", "declineInvitationByName", "playerName, landId", "拒绝指定领地的加入邀请"], ["成员与黑名单", "sendApplication", "playerXuid, playerName, landId", "向目标领地提交加入申请"], ["成员与黑名单", "getApplications", "landId", "获取指定领地收到的待审批申请列表"], ["成员与黑名单", "acceptApplicationByXuid", "landId, playerXuid", "批准玩家的加入领地申请"], ["成员与黑名单", "declineApplicationByXuid", "landId, playerXuid", "拒绝玩家的加入领地申请"], ["保护与事件", "updateLandProtection", "landId, settings", "批量更新领地世界保护开关并自动刷新 O(1) 快速短路标记"], ["保护与事件", "getAllProtections", "landId", "获取领地全部 32 项保护配置"], ["保护与事件", "getProtection", "landId, key", "读取领地单项保护开关"], ["保护与事件", "setProtection", "landId, key, value", "设置领地单项保护开关"], ["保护与事件", "resetProtections", "landId", "将领地保护配置重置为全局默认值"], ["保护与事件", "setEventSetting", "landId, eventKey, value", "设置领地事件监听细项（与 protection 自动双向同步）"], ["保护与事件", "getEventSetting", "landId, eventKey", "读取领地事件监听细项"], ["保护与事件", "setEnterMessage", "landId, message", "自定义玩家进入领地时的欢迎提示语"], ["保护与事件", "setLeaveMessage", "landId, message", "自定义玩家离开领地时的告别提示语"], ["保护与事件", "getLandMessages", "landId", "获取领地进入与离开提示语"], ["传送与可视化", "teleportPlayer", "player, landId", "调用 IKLand 极速安全传送将玩家送往领地"], ["传送与可视化", "setTeleportPos", "landId, x, y, z", "设置领地的固定传送点坐标"], ["传送与可视化", "getTeleportPos", "landId", "获取领地当前传送点坐标"], ["传送与可视化", "addWarp", "landId, ownerXuid, warpName, x, y, z, isPublic", "在领地内新增公开或私密地标"], ["传送与可视化", "removeWarp", "landId, ownerXuid, warpName", "删除领地内的指定地标"], ["传送与可视化", "teleportToWarp", "player, landId, warpName", "将玩家传送至领地内指定地标"], ["传送与可视化", "getWarpList", "landId", "获取领地内全部地标列表"], ["传送与可视化", "getPublicWarps", "", "获取全服所有公开地标汇总列表"], ["传送与可视化", "visualizeLand", "player, landId", "为玩家开启指定领地的边界粒子可视化"], ["传送与可视化", "stopVisualizeLand", "player", "立即停止该玩家的领地边界粒子显示"], ["子领地与飞行", "getSubLands", "parentId", "获取指定父领地下的所有子领地 ID 列表"], ["子领地与飞行", "getParentLand", "landId", "获取子领地对应的父领地 ID"], ["子领地与飞行", "isSubLand", "landId", "判断指定领地是否为子领地"], ["子领地与飞行", "enableFlight", "player, landId", "为玩家在领地内开启飞行能力"], ["子领地与飞行", "disableFlight", "player", "关闭玩家领地飞行并附加安全缓降"], ["子领地与飞行", "toggleFlight", "landId", "切换领地共享飞行总开关"], ["子领地与飞行", "getFlightStatus", "landId", "获取领地飞行启用状态与剩余共享飞行时长"], ["子领地与飞行", "isPlayerFlying", "playerXuid", "判断玩家当前是否处于 IKLand 赋予的领地飞行状态"], ["全局配置", "getConfig", "", "读取当前生效的 IKLand 全局配置副本"]];
+const PERMS_BASE = [["build", "放置方块", "默认关闭"], ["destroy", "破坏方块", "默认关闭"], ["interact", "通用方块交互", "默认关闭"], ["useContainers", "打开箱子/木桶等容器", "默认关闭"], ["useDoors", "开关门/活板门/栅栏门", "默认开启"], ["useRedstone", "操作按钮/拉杆/红石机关", "默认关闭"], ["attackEntities", "攻击普通实体", "默认关闭"], ["attackAnimals", "攻击友好生物/家畜", "默认关闭"], ["attackMobs", "攻击敌对怪物", "默认开启"], ["pvp", "玩家间 PvP 战斗", "默认关闭"], ["itemUse", "常规物品使用", "默认开启"], ["teleport", "传送到该领地", "默认开启"], ["farmland", "耕地耕作与踩踏", "默认开启"], ["pickupItems", "拾取掉落物", "默认开启"], ["dropItems", "丢弃物品", "默认开启"], ["exp", "吸收经验球", "默认开启"], ["throwPotion", "投掷药水/末影珍珠/雪球", "默认关闭"], ["useVehicle", "放置与乘坐船/矿车", "默认开启"], ["useFrames", "操作物品展示框", "默认关闭"], ["useBed", "使用床铺", "默认开启"], ["usePortal", "使用传送门", "默认开启"], ["fly", "领地内飞行权限", "默认关闭"]];
+const PERMS_DETAIL = [["eat", "领地内进食", "回退 → itemUse"], ["useFurnace", "使用熔炉/高炉/烟熏炉", "回退 → useContainers"], ["useBrewing", "使用酿造台", "回退 → useContainers"], ["useBucket", "倒水/倒岩浆/舀取液体", "回退 → build / destroy"], ["useFlint", "使用打火石/火焰弹点火", "回退 → build"], ["useFishing", "使用钓鱼竿勾实体", "回退 → itemUse / attackEntities"], ["useArmorStand", "更改盔甲架装备与姿势", "回退 → interact"], ["usePressurePlate", "踩踏触发压力板", "回退 → useRedstone"], ["useRespawnAnchor", "充能或使用重生锚", "回退 → interact"], ["rideEntity", "骑乘生物或载具", "回退 → useVehicle"], ["shoot", "使用弓/弩/三叉戟射击", "回退 → attackEntities"]];
+const PROTS_DATA = [["preventExplosions", "防综合爆炸破坏", "默认开"], ["preventTNT", "防 TNT 爆炸", "默认开"], ["preventCreeper", "防苦力怕爆炸", "默认开"], ["preventRespawnAnchorExplode", "防重生锚爆炸", "默认开"], ["preventFireSpread", "防火焰蔓延", "默认开"], ["preventLiquidFlow", "防外部水流/岩浆侵入", "默认开"], ["preventPistonPush", "防外部活塞推入方块", "默认开"], ["preventFarmlandDecay", "防耕地退化为泥土", "默认开"], ["preventLeafDecay", "防树叶自然腐烂", "默认关"], ["preventIceMelt", "防冰块融化", "默认开"], ["preventSnowMelt", "防积雪融化", "默认开"], ["preventCoralsFromDying", "防珊瑚失水死亡", "默认开"], ["preventBoneMeal", "禁止访客使用骨粉", "默认关"], ["preventMobSpawning", "禁止领地内自然刷怪", "默认关"], ["preventEndermanTake", "防末影人搬走方块", "默认开"], ["preventHopperInput", "防漏斗跨界吸取容器 (O(1)短路)", "默认关"], ["preventHopperOutput", "防漏斗跨界输出容器 (O(1)短路)", "默认关"], ["preventRedstoneUpdate", "禁止红石信号更新 (O(1)短路)", "默认关"], ["preventCmdBlockExecute", "禁止领地内命令方块执行", "默认开"], ["logContainerChange", "记录容器变更审计日志 (O(1)短路)", "默认关"], ["preventFrameInteract", "防非成员操作展示框", "默认开"], ["preventBucketPlace", "防非成员倒水/岩浆", "默认开"], ["preventBucketTake", "防非成员舀取液体", "默认开"], ["preventArmorStandChange", "防非成员改盔甲架", "默认开"], ["preventRide", "禁止非成员骑乘实体", "默认关"], ["preventPressurePlate", "禁止非成员踩压力板", "默认关"], ["preventProjectileSpawn", "禁止领地内发射投射物", "默认关"], ["fishingProtection", "防钓鱼竿拉走领地内生物", "默认开"], ["allowPlayerEntry", "允许非成员进入领地（关闭则自动驱逐）", "默认开"], ["enableFlyInLand", "允许领地共享飞行功能", "默认开"], ["adminControlledFlight", "仅限管理员授予领地飞行", "默认关"], ["protectionRange", "领地外延保护格数（0为严格边界）", "默认 0"]];
+const SECTION_META = [["overview", "概览与核心特性", "入门指南", [["#ov-highlights", "v3.0.0 核心升级"], ["#ov-arch", "模块化目录架构"], ["#ov-quick", "快速入口"]]], ["install", "安装部署与热更新", "入门指南", [["#inst-prereq", "环境与前置依赖"], ["#inst-steps", "三步快速部署"], ["#inst-reload", "原地热更新机制"], ["#inst-upgrade", "从旧版 ZXland 升级"]]], ["commands", "全量指令手册", "核心功能", [["#cmd-filter", "分类筛选与搜索"], ["#cmd-table", "28 组指令速查表"]]], ["permissions", "权限与保护矩阵", "核心功能", [["#perm-tabs", "65 项开关总览"], ["#perm-groups", "默认权限组说明"]]], ["i18n", "多语言与 UI 自定义", "核心功能", [["#i18n-struct", "zh_CN.json 三层结构"], ["#i18n-color", "颜色代码与自定义示例"], ["#i18n-reload", "修改与热生效"]]], ["migration", "跨插件数据迁移", "生态工具", [["#mig-support", "支持的源插件格式"], ["#mig-usage", "命令行转换与直写"], ["#mig-mapping", "字段映射与安全机制"]]], ["chunkreset", "离线区块重置工具", "生态工具", [["#cr-gui", "图形界面版（推荐）"], ["#cr-exe", "打包独立 Windows EXE"], ["#cr-safety", "双重防误删保障"]]], ["api", "开发者 API 参考", "开发者文档", [["#api-quickstart", "快速接入示例"], ["#api-explorer", "83 个导出接口浏览器"]]], ["deploy", "发布到 GitHub Pages", "开发者文档", [["#dep-steps", "3 分钟免费上线"]]]];
+
+const state = {
+  section: 'overview',
+  cmdCat: '全部',
+  cmdQuery: '',
+  permTab: 'base',
+  permQuery: '',
+  apiCat: '全部',
+  apiQuery: ''
+};
+
+function escHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('opacity-0', 'translate-y-2');
+  el.classList.add('opacity-100', 'translate-y-0');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.classList.add('opacity-0', 'translate-y-2');
+    el.classList.remove('opacity-100', 'translate-y-0');
+  }, 1800);
+}
+
+function copyText(text, label) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(label || '已复制到剪贴板')).catch(() => showToast('复制失败，请手动复制'));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast(label || '已复制到剪贴板'); } catch (e) { showToast('复制失败'); }
+    document.body.removeChild(ta);
+  }
+}
+
+/* Section Navigation + Right TOC + Prev/Next Pager */
+function setSection(id) {
+  if (!SECTION_META.some(m => m[0] === id)) id = 'overview';
+  state.section = id;
+  document.querySelectorAll('[data-doc-section]').forEach(el => {
+    el.classList.toggle('hidden', el.dataset.docSection !== id);
+  });
+  document.querySelectorAll('.nav-link').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.section === id);
+  });
+  renderRightToc(id);
+  renderPager(id);
+  closeMobileSidebar();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderRightToc(id) {
+  const meta = SECTION_META.find(m => m[0] === id);
+  const ul = document.getElementById('rightTocList');
+  if (!meta) return;
+  ul.innerHTML = meta[3].map(([href, text]) =>
+    `<li><a href="${href}" class="block text-zinc-500 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition">${escHtml(text)}</a></li>`
+  ).join('');
+}
+
+function renderPager(id) {
+  const idx = SECTION_META.findIndex(m => m[0] === id);
+  const prev = idx > 0 ? SECTION_META[idx - 1] : null;
+  const next = idx < SECTION_META.length - 1 ? SECTION_META[idx + 1] : null;
+  const pager = document.getElementById('docPager');
+  pager.innerHTML = `
+    <div>
+      ${prev ? `<button type="button" data-jump="${prev[0]}" class="w-full text-left p-3.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 hover:border-indigo-400/70 transition">
+        <div class="text-[11px] text-zinc-400">上一页</div>
+        <div class="text-sm font-semibold text-zinc-900 dark:text-white mt-0.5">← ${escHtml(prev[1])}</div>
+      </button>` : ''}
+    </div>
+    <div>
+      ${next ? `<button type="button" data-jump="${next[0]}" class="w-full text-right p-3.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 hover:border-indigo-400/70 transition">
+        <div class="text-[11px] text-zinc-400">下一页</div>
+        <div class="text-sm font-semibold text-zinc-900 dark:text-white mt-0.5">${escHtml(next[1])} →</div>
+      </button>` : ''}
+    </div>
+  `;
+}
+
+/* Commands Renderer */
+function renderCommands() {
+  const cats = ['全部', ...Array.from(new Set(COMMANDS_DATA.map(c => c.cat)))];
+  document.getElementById('cmdCatPills').innerHTML = cats.map(c =>
+    `<button type="button" data-cmd-cat="${escHtml(c)}" class="pill-btn px-2.5 py-1 rounded-md text-xs font-medium border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 ${state.cmdCat === c ? 'active' : ''}">${escHtml(c)}</button>`
+  ).join('');
+
+  const q = state.cmdQuery.trim().toLowerCase();
+  const filtered = COMMANDS_DATA.filter(c => {
+    if (state.cmdCat !== '全部' && c.cat !== state.cmdCat) return false;
+    if (!q) return true;
+    return (c.cmd + ' ' + c.alias + ' ' + c.cat + ' ' + c.desc).toLowerCase().includes(q);
+  });
+  document.getElementById('cmdCountBadge').textContent = `共 ${filtered.length} 组`;
+
+  const tbody = document.getElementById('cmdTableBody');
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="3" class="px-4 py-8 text-center text-zinc-400">没有找到匹配的指令</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = filtered.map(c => `
+    <tr class="hover:bg-zinc-50/70 dark:hover:bg-zinc-900/50 transition">
+      <td class="px-4 py-3.5 align-top whitespace-nowrap">
+        <button type="button" data-copy="${escHtml(c.cmd)}" class="copy-btn group inline-flex items-center gap-1.5 font-mono text-[12.5px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline text-left">
+          <span>${escHtml(c.cmd)}</span>
+        </button>
+        ${c.alias && c.alias !== '-' ? `<div class="text-[11px] font-mono text-zinc-400 mt-1">别名: ${escHtml(c.alias)}</div>` : ''}
+      </td>
+      <td class="px-4 py-3.5 align-top whitespace-nowrap">
+        <span class="inline-block px-2 py-0.5 rounded text-[11px] font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">${escHtml(c.cat)}</span>
+        <div class="text-[11px] text-zinc-400 mt-1">${escHtml(c.perm)}</div>
+      </td>
+      <td class="px-4 py-3.5 align-top text-zinc-600 dark:text-zinc-300 leading-6">${escHtml(c.desc)}</td>
+    </tr>
+  `).join('');
+}
+
+/* Permissions Renderer */
+function renderPermissions() {
+  const map = { base: PERMS_BASE, detail: PERMS_DETAIL, prot: PROTS_DATA };
+  const rows = map[state.permTab] || PERMS_BASE;
+  const q = state.permQuery.trim().toLowerCase();
+  const filtered = rows.filter(([k, d, def]) => !q || (k + ' ' + d + ' ' + def).toLowerCase().includes(q));
+  const tbody = document.getElementById('permTableBody');
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="3" class="px-4 py-8 text-center text-zinc-400">未匹配到相关权限项</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = filtered.map(([k, d, def]) => {
+    const isOn = def.includes('开启') || def.includes('默认开');
+    const pillCls = def.includes('回退')
+      ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300'
+      : isOn
+        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'
+        : 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400';
+    return `
+      <tr class="hover:bg-zinc-50/70 dark:hover:bg-zinc-900/50 transition">
+        <td class="px-4 py-3 font-mono text-xs font-medium text-zinc-900 dark:text-zinc-100">${escHtml(k)}</td>
+        <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300">${escHtml(d)}</td>
+        <td class="px-4 py-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[11px] font-medium ${pillCls}">${escHtml(def)}</span></td>
+      </tr>
+    `;
+  }).join('');
+}
+
+/* APIs Renderer */
+function renderApis() {
+  const cats = ['全部', ...Array.from(new Set(APIS_DATA.map(a => a[0])))];
+  document.getElementById('apiCatPills').innerHTML = cats.map(c =>
+    `<button type="button" data-api-cat="${escHtml(c)}" class="pill-btn px-2.5 py-1 rounded-md text-xs font-medium border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 ${state.apiCat === c ? 'active' : ''}">${escHtml(c)}</button>`
+  ).join('');
+
+  const q = state.apiQuery.trim().toLowerCase();
+  const filtered = APIS_DATA.filter(([cat, name, params, desc]) => {
+    if (state.apiCat !== '全部' && cat !== state.apiCat) return false;
+    if (!q) return true;
+    return (cat + ' ' + name + ' ' + params + ' ' + desc).toLowerCase().includes(q);
+  });
+  document.getElementById('apiCountBadge').textContent = `显示 ${filtered.length} / ${APIS_DATA.length}`;
+
+  const grid = document.getElementById('apiGrid');
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="px-4 py-8 text-center text-sm text-zinc-400">没有匹配的开发者 API</div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map(([cat, name, params, desc]) => {
+    const snippet = `const ${name} = ll.imports("ZXland", "${name}");`;
+    return `
+      <div class="px-4 py-3.5 hover:bg-zinc-50/70 dark:hover:bg-zinc-900/50 transition flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+        <div class="min-w-0 space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <code class="font-mono text-[13px] font-semibold text-indigo-600 dark:text-indigo-400">${escHtml(name)}</code>
+            <code class="font-mono text-xs text-zinc-400">(${escHtml(params)})</code>
+            <span class="px-1.5 py-0.5 rounded text-[10.5px] bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400">${escHtml(cat)}</span>
+          </div>
+          <p class="text-[13px] text-zinc-600 dark:text-zinc-400">${escHtml(desc)}</p>
+        </div>
+        <button type="button" data-copy="${escHtml(snippet)}" class="copy-btn shrink-0 self-start px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-700 text-[11px] font-mono text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">复制导入</button>
+      </div>
+    `;
+  }).join('');
+}
+
+/* Global Search Modal */
+function openSearchModal() {
+  const m = document.getElementById('searchModal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+  const inp = document.getElementById('globalSearchInput');
+  inp.value = '';
+  renderGlobalSearch('');
+  setTimeout(() => inp.focus(), 20);
+}
+function closeSearchModal() {
+  const m = document.getElementById('searchModal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+function renderGlobalSearch(query) {
+  const q = query.trim().toLowerCase();
+  const hits = [];
+  SECTION_META.forEach(([id, title, group]) => {
+    if (!q || (title + ' ' + group).toLowerCase().includes(q)) {
+      hits.push({ type: '章节', title, sub: group, action: () => setSection(id) });
+    }
+  });
+  COMMANDS_DATA.forEach(c => {
+    if (q && (c.cmd + ' ' + c.alias + ' ' + c.desc).toLowerCase().includes(q)) {
+      hits.push({ type: '指令', title: c.cmd, sub: c.desc, action: () => { setSection('commands'); state.cmdCat = '全部'; state.cmdQuery = c.cmd; document.getElementById('cmdSearchInput').value = c.cmd; renderCommands(); } });
+    }
+  });
+  APIS_DATA.forEach(([cat, name, params, desc]) => {
+    if (q && (name + ' ' + desc + ' ' + cat).toLowerCase().includes(q)) {
+      hits.push({ type: 'API', title: `${name}(${params})`, sub: desc, action: () => { setSection('api'); state.apiCat = '全部'; state.apiQuery = name; document.getElementById('apiSearchInput').value = name; renderApis(); } });
+    }
+  });
+  const container = document.getElementById('globalSearchResults');
+  const shown = hits.slice(0, 18);
+  if (!shown.length) {
+    container.innerHTML = `<div class="px-4 py-8 text-center text-sm text-zinc-400">未找到匹配结果</div>`;
+    return;
+  }
+  container.innerHTML = shown.map((h, i) => `
+    <button type="button" data-search-idx="${i}" class="w-full text-left px-4 py-3 hover:bg-zinc-50 dark:hover:bg-zinc-800/60 transition flex items-start justify-between gap-3">
+      <div class="min-w-0">
+        <div class="text-sm font-medium text-zinc-900 dark:text-white truncate">${escHtml(h.title)}</div>
+        <div class="text-xs text-zinc-500 dark:text-zinc-400 truncate mt-0.5">${escHtml(h.sub)}</div>
+      </div>
+      <span class="shrink-0 px-1.5 py-0.5 rounded text-[10.5px] font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400">${escHtml(h.type)}</span>
+    </button>
+  `).join('');
+  container.querySelectorAll('[data-search-idx]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      shown[Number(btn.dataset.searchIdx)].action();
+      closeSearchModal();
+    });
+  });
+}
+
+/* Mobile Drawer */
+function openMobileSidebar() {
+  document.getElementById('sidebar').classList.remove('-translate-x-full');
+  document.getElementById('mobileBackdrop').classList.remove('hidden');
+}
+function closeMobileSidebar() {
+  document.getElementById('sidebar').classList.add('-translate-x-full');
+  document.getElementById('mobileBackdrop').classList.add('hidden');
+}
+
+/* Theme Toggle (Light-First Default) */
+function applyTheme(dark) {
+  document.documentElement.classList.toggle('dark', dark);
+  document.getElementById('iconMoon').classList.toggle('hidden', dark);
+  document.getElementById('iconSun').classList.toggle('hidden', !dark);
+}
+
+/* Event Delegation */
+document.addEventListener('click', (e) => {
+  const navBtn = e.target.closest('.nav-link[data-section]');
+  if (navBtn) { setSection(navBtn.dataset.section); return; }
+
+  const jumpBtn = e.target.closest('[data-jump]');
+  if (jumpBtn) { e.preventDefault(); setSection(jumpBtn.dataset.jump); return; }
+
+  const cmdPill = e.target.closest('[data-cmd-cat]');
+  if (cmdPill) { state.cmdCat = cmdPill.dataset.cmdCat; renderCommands(); return; }
+
+  const apiPill = e.target.closest('[data-api-cat]');
+  if (apiPill) { state.apiCat = apiPill.dataset.apiCat; renderApis(); return; }
+
+  const permTab = e.target.closest('.perm-tab-btn');
+  if (permTab) {
+    state.permTab = permTab.dataset.permTab;
+    document.querySelectorAll('.perm-tab-btn').forEach(b => {
+      const active = b.dataset.permTab === state.permTab;
+      b.className = active
+        ? 'perm-tab-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm transition'
+        : 'perm-tab-btn px-3 py-1.5 rounded-md text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition';
+    });
+    renderPermissions();
+    return;
+  }
+
+  const copyBtn = e.target.closest('.copy-btn');
+  if (copyBtn) { copyText(copyBtn.dataset.copy || ''); return; }
+});
+
+document.getElementById('cmdSearchInput').addEventListener('input', (e) => { state.cmdQuery = e.target.value; renderCommands(); });
+document.getElementById('permSearchInput').addEventListener('input', (e) => { state.permQuery = e.target.value; renderPermissions(); });
+document.getElementById('apiSearchInput').addEventListener('input', (e) => { state.apiQuery = e.target.value; renderApis(); });
+document.getElementById('globalSearchInput').addEventListener('input', (e) => renderGlobalSearch(e.target.value));
+
+document.getElementById('openSearchModalBtn').addEventListener('click', openSearchModal);
+document.getElementById('tocSearchShortcut').addEventListener('click', openSearchModal);
+document.getElementById('closeSearchModalBtn').addEventListener('click', closeSearchModal);
+document.getElementById('searchModal').addEventListener('click', (e) => { if (e.target.id === 'searchModal') closeSearchModal(); });
+document.getElementById('mobileMenuBtn').addEventListener('click', openMobileSidebar);
+document.getElementById('mobileBackdrop').addEventListener('click', closeMobileSidebar);
+document.getElementById('themeToggleBtn').addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark')));
+
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearchModal(); }
+  if (e.key === 'Escape') closeSearchModal();
+});
+
+/* Init */
+applyTheme(false);
+renderCommands();
+renderPermissions();
+renderApis();
+setSection('overview');
+</script>
+</body>
+</html>
