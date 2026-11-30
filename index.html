@@ -669,8 +669,21 @@ ikland reload</code></pre>
           </div>
         </div>
 
+                <div id="mig-gui" class="space-y-4 scroll-mt-20">
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">图形界面一键转换（推荐）</h2>
+          <p class="text-sm leading-6 text-slate-600 dark:text-slate-400">
+            无需敲任何命令行，直接通过配套桌面工具 <strong class="text-slate-900 dark:text-white">IKLand 存档瘦身助手</strong> 内置的 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">PLand → IKLand</code> 弹窗即可完成可视化迁移：
+          </p>
+          <ol class="space-y-3 text-sm text-slate-600 dark:text-slate-400">
+            <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span><div>关服后打开 <strong>IKLand 存档瘦身助手</strong>，点击左侧 <strong>PLand → IKLand</strong> 按钮。</div></li>
+            <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span><div>推荐点击 <strong>选目录</strong> 直接选中整个 PLand 数据库文件夹（自动合并读取全部 <code class="font-mono text-xs">.ldb</code> 与 <code class="font-mono text-xs">.log</code> 实时日志，无需逐个文件转换；也支持点 <strong>选文件</strong> 单选 <code class="font-mono text-xs">.ldb/.sst</code>）。</div></li>
+            <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span><div>点击 <strong>预览转换</strong> 核对领地总数，确认无误后点击 <strong>导出 JSON</strong> 保存为 <code class="font-mono text-xs">plugins/IKLand/import.json</code>（也可点击 <strong>用于试运行</strong> 直接在区块地图中核对领地范围）。</div></li>
+            <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span><div>启动服务器，在 BDS 控制台输入 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">ikland import</code>，自动完成 UUID → XUID 翻译并重建空间索引。</div></li>
+          </ol>
+        </div>
+
         <div id="mig-steps" class="space-y-4 scroll-mt-20">
-          <h2 class="text-xl font-bold text-slate-900 dark:text-white">两步无损迁移流程（推荐）</h2>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">命令行转换与控制台导入（Linux / 无界面服）</h2>
           <div class="space-y-3 text-sm text-slate-600 dark:text-slate-400">
             <p><strong class="text-slate-900 dark:text-white">第 1 步：离线导出标准 JSON</strong> — 运行 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">ikland_migrator.py</code> 将 PLand 数据库（或单个 <code class="font-mono text-xs">.ldb</code>）转为 <code class="font-mono text-xs">import.json</code>：</p>
             <div class="code-window">
@@ -718,30 +731,44 @@ ikland import</code></pre>
       <section data-doc-section="chunkreset" class="doc-section hidden space-y-8">
         <div class="space-y-3 pb-6 border-b border-slate-200/80 dark:border-slate-800/80">
           <div class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">生态工具</div>
-          <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">离线领地外区块重置工具</h1>
-          <p class="text-[15px] leading-7 text-slate-600 dark:text-slate-400">停服后一键清理全服「领地范围外」的荒野探索区块并压缩 LevelDB，让旧存档秒瘦身、新版本地形原地重生，同时 100% 保护所有玩家领地建筑。</p>
+          <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">IKLand 存档瘦身助手（离线区块重置）</h1>
+          <p class="text-[15px] leading-7 text-slate-600 dark:text-slate-400">专为基岩版腐竹打造的桌面级离线存档维护工具：关服后一键清理全服「领地范围外」的荒野探索区块并压实 LevelDB，让旧存档体积骤减、新版本地形原地重生，同时 100% 保护所有玩家领地建筑。</p>
         </div>
 
-        <div id="cr-gui" class="space-y-3 scroll-mt-20">
-          <h2 class="text-xl font-bold text-slate-900 dark:text-white">桌面图形界面版（推荐腐竹使用）</h2>
-          <p class="text-sm leading-6 text-slate-600 dark:text-slate-400">运行 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">ikland_chunk_reset_gui.py</code>（内置 Python tkinter，免装界面库）：可视化选择存档 <code class="font-mono text-xs">db/</code> 目录与 IKLand 数据库，勾选主世界/下界/末地，设置领地外延保护缓冲区块（默认 2 区块），先点击「模拟扫描」查看精确删除量，确认无误再执行真正清理。</p>
-        </div>
-
-        <div id="cr-exe" class="space-y-3 scroll-mt-20">
-          <h2 class="text-xl font-bold text-slate-900 dark:text-white">打包为独立 Windows EXE</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-400">依赖 <a href="https://pypi.org/project/amulet-leveldb/" target="_blank" rel="noopener" class="text-indigo-600 dark:text-indigo-400 hover:underline">amulet-leveldb</a> 读写 Mojang Zlib LevelDB，一行命令即可打包为单文件绿色版 <code class="font-mono text-xs">.exe</code>：</p>
-          <div class="code-window">
-            <div class="code-header">
-              <div class="code-dots"><span class="bg-rose-500/80"></span><span class="bg-amber-400/80"></span><span class="bg-emerald-500/80"></span></div>
-              <button type="button" data-copy="pip install amulet-leveldb pyinstaller &amp;&amp; pyinstaller --onefile --windowed --name IKLand区块重置工具 ikland_chunk_reset_gui.py" class="copy-btn text-xs text-slate-400 hover:text-white transition">复制命令</button>
+        <div id="cr-gui" class="space-y-4 scroll-mt-20">
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">核心界面功能一览</h2>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="soft-card p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 space-y-1.5">
+              <div class="font-semibold text-sm text-slate-900 dark:text-white">可视化区块地图 &amp; 报告导出</div>
+              <p class="text-xs leading-5 text-slate-500 dark:text-slate-400">试运行扫描后可直接点击 <strong>打开区块地图</strong> 直观查看全服保留与待清理区块分布，并支持一键 <strong>导出报告</strong> 留档。</p>
             </div>
-            <pre class="p-4 text-[12.5px] leading-6 font-mono text-slate-200 overflow-x-auto"><code>pip install amulet-leveldb pyinstaller
-pyinstaller --onefile --windowed --name IKLand区块重置工具 ikland_chunk_reset_gui.py</code></pre>
+            <div class="soft-card p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 space-y-1.5">
+              <div class="font-semibold text-sm text-slate-900 dark:text-white">多维度精细保护范围</div>
+              <p class="text-xs leading-5 text-slate-500 dark:text-slate-400">自由勾选主世界 / 下界 / 末地、清空无领地维度、同步清理关联实体、设置领地额外保护圈数（每圈 16 格）及自定义保护区与试跑范围。</p>
+            </div>
+            <div class="soft-card p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 space-y-1.5">
+              <div class="font-semibold text-sm text-slate-900 dark:text-white">一键压实 DB（瘦身提速）</div>
+              <p class="text-xs leading-5 text-slate-500 dark:text-slate-400">支持勾选「重置后压实 DB」或单独点击 <strong>仅压实 DB</strong>，释放 LevelDB 废弃空间，显著降低备份体积与开服读取耗时。</p>
+            </div>
+            <div class="soft-card p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 space-y-1.5">
+              <div class="font-semibold text-sm text-slate-900 dark:text-white">内置 PLand → IKLand 迁移</div>
+              <p class="text-xs leading-5 text-slate-500 dark:text-slate-400">左侧集成 <strong>PLand → IKLand</strong> 弹窗，直接选目录即可预览转换、导出 JSON 或直接用于试运行预览，换插件与瘦身一站搞定。</p>
+            </div>
           </div>
         </div>
 
+        <div id="cr-flow" class="space-y-4 scroll-mt-20">
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">标准安全操作流程</h2>
+          <ol class="space-y-3 text-sm text-slate-600 dark:text-slate-400">
+            <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span><div><strong>关服并备份完整存档</strong>：务必先停止 BDS 服务端并做好 worlds 完整冷备份。</div></li>
+            <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span><div><strong>选择存档与领地数据源</strong>：在左侧「存档与领地」中选好世界文件夹（或 <code class="font-mono text-xs">db</code> 目录）及 IKLand 领地数据（支持 <strong>选 JSON</strong> 或 <strong>选目录</strong>）。</div></li>
+            <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span><div><strong>试运行预览与核对地图</strong>：勾选目标维度与领地额外保护圈数（推荐 1～2 圈），先点击 <strong>试运行预览</strong> 查看预计删除区块数，再点 <strong>打开区块地图</strong> 复核重点建筑。</div></li>
+            <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span><div><strong>正式重置并压实</strong>：核对无误后点击 <strong>正式重置</strong>，等待日志提示完成且 DB 压实完毕后即可重新开服。</div></li>
+          </ol>
+        </div>
+
         <div id="cr-safety" class="p-4 rounded-2xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50/60 dark:bg-emerald-500/10 text-sm text-emerald-900 dark:text-emerald-200 leading-6 scroll-mt-20">
-          <strong>三重防误删机制：</strong>① 默认锁定模拟模式；② 真正执行前强制二次确认；③ 清理完毕自动执行 <code class="font-mono text-xs">compact()</code> 物理压缩并还原安全锁状态。
+          <strong>安全提示：</strong>本工具底层基于 <a href="https://pypi.org/project/amulet-leveldb/" target="_blank" rel="noopener" class="underline font-medium">amulet-leveldb</a> 读写 Mojang Zlib LevelDB。未完成「试运行预览」前「正式重置」按钮保持安全锁定，避免误操作。
         </div>
       </section>
 
@@ -895,7 +922,7 @@ const APIS_DATA = [["查询与定位", "getLandAt", "x, y, z, dimid", "查询指
 const PERMS_BASE = [["build", "放置方块", "默认关闭"], ["destroy", "破坏方块", "默认关闭"], ["interact", "通用方块交互", "默认关闭"], ["useContainers", "打开箱子/木桶等容器", "默认关闭"], ["useDoors", "开关门/活板门/栅栏门", "默认开启"], ["useRedstone", "操作按钮/拉杆/红石机关", "默认关闭"], ["attackEntities", "攻击普通实体", "默认关闭"], ["attackAnimals", "攻击友好生物/家畜", "默认关闭"], ["attackMobs", "攻击敌对怪物", "默认开启"], ["pvp", "玩家间 PvP 战斗", "默认关闭"], ["itemUse", "常规物品使用", "默认开启"], ["teleport", "传送到该领地", "默认开启"], ["farmland", "耕地耕作与踩踏", "默认开启"], ["pickupItems", "拾取掉落物", "默认开启"], ["dropItems", "丢弃物品", "默认开启"], ["exp", "吸收经验球", "默认开启"], ["throwPotion", "投掷药水/末影珍珠/雪球", "默认关闭"], ["useVehicle", "放置与乘坐船/矿车", "默认开启"], ["useFrames", "操作物品展示框", "默认关闭"], ["useBed", "使用床铺", "默认开启"], ["usePortal", "使用传送门", "默认开启"], ["fly", "领地内飞行权限", "默认关闭"]];
 const PERMS_DETAIL = [["eat", "领地内进食", "回退 → itemUse"], ["useFurnace", "使用熔炉/高炉/烟熏炉", "回退 → useContainers"], ["useBrewing", "使用酿造台", "回退 → useContainers"], ["useBucket", "倒水/倒岩浆/舀取液体", "回退 → build / destroy"], ["useFlint", "使用打火石/火焰弹点火", "回退 → build"], ["useFishing", "使用钓鱼竿勾实体", "回退 → itemUse / attackEntities"], ["useArmorStand", "更改盔甲架装备与姿势", "回退 → interact"], ["usePressurePlate", "踩踏触发压力板", "回退 → useRedstone"], ["useRespawnAnchor", "充能或使用重生锚", "回退 → interact"], ["rideEntity", "骑乘生物或载具", "回退 → useVehicle"], ["shoot", "使用弓/弩/三叉戟射击", "回退 → attackEntities"]];
 const PROTS_DATA = [["preventExplosions", "防综合爆炸破坏", "默认开"], ["preventTNT", "防 TNT 爆炸", "默认开"], ["preventCreeper", "防苦力怕爆炸", "默认开"], ["preventRespawnAnchorExplode", "防重生锚爆炸", "默认开"], ["preventFireSpread", "防火焰蔓延", "默认开"], ["preventLiquidFlow", "防外部水流/岩浆侵入", "默认开"], ["preventPistonPush", "防外部活塞推入方块", "默认开"], ["preventFarmlandDecay", "防耕地退化为泥土", "默认开"], ["preventLeafDecay", "防树叶自然腐烂", "默认关"], ["preventIceMelt", "防冰块融化", "默认开"], ["preventSnowMelt", "防积雪融化", "默认开"], ["preventCoralsFromDying", "防珊瑚失水死亡", "默认开"], ["preventBoneMeal", "禁止访客使用骨粉", "默认关"], ["preventMobSpawning", "禁止领地内自然刷怪", "默认关"], ["preventEndermanTake", "防末影人搬走方块", "默认开"], ["preventHopperInput", "防漏斗跨界吸取容器 (O(1)短路)", "默认关"], ["preventHopperOutput", "防漏斗跨界输出容器 (O(1)短路)", "默认关"], ["preventRedstoneUpdate", "禁止红石信号更新 (O(1)短路)", "默认关"], ["preventCmdBlockExecute", "禁止领地内命令方块执行", "默认开"], ["logContainerChange", "记录容器变更审计日志 (O(1)短路)", "默认关"], ["preventFrameInteract", "防非成员操作展示框", "默认开"], ["preventBucketPlace", "防非成员倒水/岩浆", "默认开"], ["preventBucketTake", "防非成员舀取液体", "默认开"], ["preventArmorStandChange", "防非成员改盔甲架", "默认开"], ["preventRide", "禁止非成员骑乘实体", "默认关"], ["preventPressurePlate", "禁止非成员踩压力板", "默认关"], ["preventProjectileSpawn", "禁止领地内发射投射物", "默认关"], ["fishingProtection", "防钓鱼竿拉走领地内生物", "默认开"], ["allowPlayerEntry", "允许非成员进入领地（关闭则自动驱逐）", "默认开"], ["enableFlyInLand", "允许领地共享飞行功能", "默认开"], ["adminControlledFlight", "仅限管理员授予领地飞行", "默认关"], ["protectionRange", "领地外延保护格数（0为严格边界）", "默认 0"]];
-const SECTION_META = [["overview", "概览与核心特性", "入门指南", [["#ov-highlights", "核心特性"], ["#ov-arch", "模块化目录架构"], ["#ov-quick", "生态工具直达"]]], ["install", "安装部署与热更新", "入门指南", [["#inst-prereq", "环境与前置依赖"], ["#inst-steps", "三步快速部署"], ["#inst-reload", "原地热更新机制"], ["#inst-upgrade", "从旧版 ZXland 升级"]]], ["commands", "全量指令手册", "核心功能", [["#cmd-filter", "分类筛选与搜索"], ["#cmd-table", "29 组指令速查表"]]], ["permissions", "权限与保护矩阵", "核心功能", [["#perm-tabs", "65 项开关总览"], ["#perm-groups", "内置权限组层级"]]], ["i18n", "多语言与 UI 自定义", "核心功能", [["#i18n-struct", "zh_CN.json 三层结构"], ["#i18n-color", "颜色代码与示例"], ["#i18n-reload", "修改与热生效"]]], ["migration", "跨插件数据迁移", "生态工具", [["#mig-pland", "PLand 原生解析"], ["#mig-steps", "两步无损迁移与 UUID 翻译"], ["#mig-mapping", "字段映射与安全保障"]]], ["chunkreset", "离线区块重置工具", "生态工具", [["#cr-gui", "图形界面版（推荐）"], ["#cr-exe", "打包独立 Windows EXE"], ["#cr-safety", "三重防误删保障"]]], ["api", "开发者 API 参考", "开发者文档", [["#api-quickstart", "快速接入示例"], ["#api-explorer", "83 个导出接口浏览器"]]], ["changelog", "更新日志", "版本与社区", [["#cl-v3", "v3.0.0 重大架构重构"], ["#cl-legacy", "v2.x 经典版基线"]]], ["deploy", "发布到 GitHub Pages", "开发者文档", [["#dep-steps", "3 分钟免费上线"]]]];
+const SECTION_META = [["overview", "概览与核心特性", "入门指南", [["#ov-highlights", "核心特性"], ["#ov-arch", "模块化目录架构"], ["#ov-quick", "生态工具直达"]]], ["install", "安装部署与热更新", "入门指南", [["#inst-prereq", "环境与前置依赖"], ["#inst-steps", "三步快速部署"], ["#inst-reload", "原地热更新机制"], ["#inst-upgrade", "从旧版 ZXland 升级"]]], ["commands", "全量指令手册", "核心功能", [["#cmd-filter", "分类筛选与搜索"], ["#cmd-table", "29 组指令速查表"]]], ["permissions", "权限与保护矩阵", "核心功能", [["#perm-tabs", "65 项开关总览"], ["#perm-groups", "内置权限组层级"]]], ["i18n", "多语言与 UI 自定义", "核心功能", [["#i18n-struct", "zh_CN.json 三层结构"], ["#i18n-color", "颜色代码与示例"], ["#i18n-reload", "修改与热生效"]]], ["migration", "跨插件数据迁移", "生态工具", [["#mig-pland", "PLand 原生解析"], ["#mig-gui", "图形界面一键转换（推荐）"], ["#mig-steps", "命令行转换与控制台导入"], ["#mig-mapping", "字段映射与安全保障"]]], ["chunkreset", "离线区块重置工具", "生态工具", [["#cr-gui", "IKLand 存档瘦身助手"], ["#cr-flow", "标准安全操作流程"], ["#cr-safety", "防误删与数据保障"]]], ["api", "开发者 API 参考", "开发者文档", [["#api-quickstart", "快速接入示例"], ["#api-explorer", "83 个导出接口浏览器"]]], ["changelog", "更新日志", "版本与社区", [["#cl-v3", "v3.0.0 重大架构重构"], ["#cl-legacy", "v2.x 经典版基线"]]], ["deploy", "发布到 GitHub Pages", "开发者文档", [["#dep-steps", "3 分钟免费上线"]]]];
 
 const state = {
   section: 'overview',
