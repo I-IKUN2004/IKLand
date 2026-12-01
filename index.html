@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IKLand — Minecraft BDS 高性能模块化领地插件官方文档</title>
-<meta name="description" content="IKLand 是面向 Minecraft 基岩版（LeviLamina / lse-nodejs）的高性能模块化领地插件，支持 Schema v2 分键存储、65 项精细权限与世界保护、422 条全量语言自定义、PLand 原生数据迁移、离线区块重置及 83 个开发者 API。">
+<meta name="description" content="IKLand 是面向 Minecraft 基岩版（LeviLamina / lse-nodejs）的高性能模块化领地插件，支持 Schema v2 分键存储、65 项精细权限与世界保护、422 条全量语言自定义、PLand 原生数据迁移、离线区块重置及 100 个开发者 API。">
 <meta name="keywords" content="IKLand,Minecraft BDS,LeviLamina,LSE,领地插件,PLand迁移,基岩版插件,存档瘦身">
 <meta name="theme-color" content="#4f46e5">
 <meta property="og:type" content="website">
 <meta property="og:title" content="IKLand — 官方文档与开发者参考">
-<meta property="og:description" content="面向 Minecraft BDS 的高性能模块化领地系统：玩家 30 秒上手指南、39 条全量指令、65 项权限保护矩阵、PLand 迁移与 83 个开发者 API。">
+<meta property="og:description" content="面向 Minecraft BDS 的高性能模块化领地系统：玩家 30 秒上手指南、39 条全量指令、65 项权限保护矩阵、PLand 迁移与 100 个开发者 API。">
 <meta property="og:url" content="https://i-ikun2004.github.io/IKLand/">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -185,7 +185,7 @@ tailwind.config = {
     <div class="flex items-center gap-2.5">
       <button id="openSearchModalBtn" type="button" class="flex items-center gap-3 h-8.5 px-3.5 py-1.5 rounded-full border border-slate-200/90 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/80 hover:border-indigo-300 dark:hover:border-indigo-500/50 text-xs text-slate-500 dark:text-slate-400 transition">
         <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <span class="hidden sm:inline">搜索文档、指令或 83 个 API...</span>
+        <span class="hidden sm:inline">搜索文档、指令或 100 个 API...</span>
         <kbd class="hidden md:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-400">Ctrl K</kbd>
       </button>
 
@@ -245,7 +245,7 @@ tailwind.config = {
         <div class="space-y-1">
           <button type="button" data-section="migration" class="nav-link w-full text-left px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 flex items-center justify-between">
             <span>跨插件数据迁移</span>
-            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-500/30">PLand</span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-500/30">双插件</span>
           </button>
           <button type="button" data-section="chunkreset" class="nav-link w-full text-left px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-slate-800/50">离线区块重置工具</button>
         </div>
@@ -256,7 +256,7 @@ tailwind.config = {
         <div class="space-y-1">
           <button type="button" data-section="api" class="nav-link w-full text-left px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 flex items-center justify-between">
             <span>开发者 API 参考</span>
-            <span class="text-[11px] font-mono text-slate-400">83</span>
+            <span class="text-[11px] font-mono text-slate-400">100</span>
           </button>
         </div>
       </div>
@@ -330,7 +330,7 @@ tailwind.config = {
               浏览 39 条指令
             </button>
             <button type="button" data-jump="api" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/50 text-slate-700 dark:text-slate-200 text-sm font-medium hover:-translate-y-0.5 transition-all">
-              开发者 API (83)
+              开发者 API (100)
             </button>
           </div>
         </div>
@@ -346,7 +346,7 @@ tailwind.config = {
             <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">权限与世界保护项</div>
           </div>
           <div class="soft-card p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-900/40">
-            <div class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">83</div>
+            <div class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">100</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">对外导出开发者 API</div>
           </div>
           <div class="soft-card p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-900/40">
@@ -416,7 +416,7 @@ tailwind.config = {
     ├── ui/mainAndFastMenus.js      # 主菜单、我的领地与快捷管理面板
     ├── ui/sublandFlightMemberMenus.js # 子领地、飞行、成员/黑名单/申请表单
     ├── ui/adminAndPlazaMenus.js    # 管理员控制台、僵尸领地清理与公共广场
-    └── commands/routerAndBoot.js   # /land 真命令树、reload/import 与 83 API 导出</code></pre>
+    └── commands/routerAndBoot.js   # /land 真命令树、reload/import 与 100 API 导出</code></pre>
           </div>
         </div>
 
@@ -651,6 +651,10 @@ ikland reload</code></pre>
                 <tr><td class="px-4 py-3 font-mono text-xs">backup.enabled / intervalDays / keepCount</td><td class="px-4 py-3 font-mono text-xs">false / 1 / 7</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">自动定时备份开关、间隔天数与最多保留份数</td></tr>
                 <tr><td class="px-4 py-3 font-mono text-xs">zombieCleanup.enabled / inactiveDays</td><td class="px-4 py-3 font-mono text-xs">false / 30</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">僵尸领地自动审查开关与领主离线判定天数</td></tr>
                 <tr><td class="px-4 py-3 font-mono text-xs">features.selectionTool</td><td class="px-4 py-3 font-mono text-xs">"minecraft:wooden_axe"</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">圈地选区工具物品 ID（默认木斧）</td></tr>
+                <tr><td class="px-4 py-3 font-mono text-xs">limits.allowedDimensions</td><td class="px-4 py-3 font-mono text-xs">[0, 1, 2]</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">允许圈地的维度（0主世界 / 1下界 / 2末地；如仅主世界填 <code class="font-mono text-xs">[0]</code>）</td></tr>
+                <tr><td class="px-4 py-3 font-mono text-xs">appearance.showDeniedMessage</td><td class="px-4 py-3 font-mono text-xs">true</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">是否向无权限玩家发送领地破坏/操作拒绝提示（设为 <code class="font-mono text-xs">false</code> 静默防刷屏）</td></tr>
+                <tr><td class="px-4 py-3 font-mono text-xs">visualization.autoShowBorderOnOwnEnter</td><td class="px-4 py-3 font-mono text-xs">false</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">玩家进入自己领地时是否自动显示领地边界（默认关闭，可在管理员可视化表单切换）</td></tr>
+                <tr><td class="px-4 py-3 font-mono text-xs">visualization.viewRadius / maxParticlesPerTick</td><td class="px-4 py-3 font-mono text-xs">32 / 80</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">低卡顿粒子边界的视野裁剪半径（格）与单次刷新粒子硬上限</td></tr>
               </tbody>
             </table>
           </div>
@@ -829,7 +833,7 @@ ikland reload</code></pre>
         <div class="space-y-3 pb-6 border-b border-slate-200/80 dark:border-slate-800/80">
           <div class="inline-flex items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
             <span>生态工具</span>
-            <span class="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-[10px] border border-emerald-200/70 dark:border-emerald-500/30">已通过真实 PLand 样本验证</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-[10px] border border-emerald-200/70 dark:border-emerald-500/30">已通过真实 PLand &amp; iLand 样本验证</span>
           </div>
           <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">跨插件领地数据迁移</h1>
           <p class="text-[15px] leading-7 text-slate-600 dark:text-slate-400">
@@ -858,13 +862,13 @@ ikland reload</code></pre>
                 <div id="mig-gui" class="space-y-4 scroll-mt-20">
           <h2 class="text-xl font-bold text-slate-900 dark:text-white">图形界面一键转换（推荐）</h2>
           <p class="text-sm leading-6 text-slate-600 dark:text-slate-400">
-            无需敲任何命令行，直接通过配套桌面工具 <strong class="text-slate-900 dark:text-white">IKLand 存档瘦身助手</strong> 内置的 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">PLand → IKLand</code> 弹窗即可完成可视化迁移：
+            无需敲任何命令行，直接通过配套桌面工具 <strong class="text-slate-900 dark:text-white">IKLandChunkReset v1.3.0</strong> 内置的 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">⇄ 领地转换</code> 弹窗即可完成 PLand / iLand 双插件可视化迁移：
           </p>
           <ol class="space-y-3 text-sm text-slate-600 dark:text-slate-400">
-            <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span><div>关服后打开 <strong>IKLand 存档瘦身助手</strong>，点击左侧 <strong>PLand → IKLand</strong> 按钮。</div></li>
-            <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span><div>推荐点击 <strong>选目录</strong> 直接选中整个 PLand 数据库文件夹（自动合并读取全部 <code class="font-mono text-xs">.ldb</code> 与 <code class="font-mono text-xs">.log</code> 实时日志，无需逐个文件转换；也支持点 <strong>选文件</strong> 单选 <code class="font-mono text-xs">.ldb/.sst</code>）。</div></li>
+            <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span><div>关服后打开 <strong>IKLandChunkReset v1.3.0</strong>，点击左侧 <strong>⇄ 领地转换</strong> 按钮，在弹窗顶部切换 <strong>PLand</strong> 或 <strong>iLand</strong> 标签页。</div></li>
+            <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span><div><strong>PLand 模式</strong>：推荐点 <strong>选目录</strong> 选中整个 PLand 数据库文件夹（自动合并全部 <code class="font-mono text-xs">.ldb</code> 与 <code class="font-mono text-xs">.log</code>）；<strong>iLand 模式</strong>：点 <strong>选文件</strong> 选择 <code class="font-mono text-xs">data.json</code> 或 <code class="font-mono text-xs">land.json</code>，程序会自动识别同目录下的 <code class="font-mono text-xs">relationship.json</code> / <code class="font-mono text-xs">owner.json</code>（也支持手动指定）。</div></li>
             <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span><div>点击 <strong>预览转换</strong> 核对领地总数，确认无误后点击 <strong>导出 JSON</strong> 保存为 <code class="font-mono text-xs">plugins/IKLand/import.json</code>（也可点击 <strong>用于试运行</strong> 直接在区块地图中核对领地范围）。</div></li>
-            <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span><div>启动服务器，在 BDS 控制台输入 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">ikland import</code>，自动完成 UUID → XUID 翻译并重建空间索引。</div></li>
+            <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span><div>启动服务器，在 BDS 控制台输入 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">ikland import</code>，自动入库并重建空间索引（PLand 的 UUID 会自动翻译为真实 XUID 与玩家名）。</div></li>
           </ol>
         </div>
 
@@ -879,6 +883,9 @@ ikland reload</code></pre>
               </div>
               <pre class="p-4 text-[12.5px] leading-6 font-mono text-slate-200 overflow-x-auto"><code># 传入整个 PLand 数据库目录（或单个 000230.ldb 文件）
 py ikland_migrator.py --source pland-ldb --input ./plugins/PLand/data/db --output ./plugins/IKLand/import.json
+
+# 原生转换 iLand 双文件（data.json + relationship.json，领主与成员均为 XUID 零损直出）
+py ikland_migrator.py --source iland --input ./data.json --owner-map ./relationship.json --output ./plugins/IKLand/import.json
 
 # 兼容其它 JSON 领地插件（自动识别 pos1/pos2、start_position/end_position 等）
 py ikland_migrator.py --source auto --input ./other_lands.json --output ./plugins/IKLand/import.json</code></pre>
@@ -917,7 +924,7 @@ ikland import</code></pre>
       <section data-doc-section="chunkreset" class="doc-section hidden space-y-8">
         <div class="space-y-3 pb-6 border-b border-slate-200/80 dark:border-slate-800/80">
           <div class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">生态工具</div>
-          <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">IKLand 存档瘦身助手（离线区块重置）</h1>
+          <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">IKLandChunkReset v1.3.0（离线区块重置）</h1>
           <p class="text-[15px] leading-7 text-slate-600 dark:text-slate-400">专为基岩版腐竹打造的桌面级离线存档维护工具：关服后一键清理全服「领地范围外」的荒野探索区块并压实 LevelDB，让旧存档体积骤减、新版本地形原地重生，同时 100% 保护所有玩家领地建筑。</p>
         </div>
 
@@ -937,8 +944,8 @@ ikland import</code></pre>
               <p class="text-xs leading-5 text-slate-500 dark:text-slate-400">支持勾选「重置后压实 DB」或单独点击 <strong>仅压实 DB</strong>，释放 LevelDB 废弃空间，显著降低备份体积与开服读取耗时。</p>
             </div>
             <div class="soft-card p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 space-y-1.5">
-              <div class="font-semibold text-sm text-slate-900 dark:text-white">内置 PLand → IKLand 迁移</div>
-              <p class="text-xs leading-5 text-slate-500 dark:text-slate-400">左侧集成 <strong>PLand → IKLand</strong> 弹窗，直接选目录即可预览转换、导出 JSON 或直接用于试运行预览，换插件与瘦身一站搞定。</p>
+              <div class="font-semibold text-sm text-slate-900 dark:text-white">内置 ⇄ 领地转换（PLand / iLand）</div>
+              <p class="text-xs leading-5 text-slate-500 dark:text-slate-400">左侧集成 <strong>⇄ 领地转换</strong> 弹窗，支持 <strong>PLand</strong> / <strong>iLand</strong> 双标签切换（iLand 同目录自动识别归属文件），可一键预览转换、导出 JSON 或直接用于试运行预览。</p>
             </div>
           </div>
         </div>
@@ -962,9 +969,9 @@ ikland import</code></pre>
       <section data-doc-section="api" class="doc-section hidden space-y-8">
         <div class="space-y-3 pb-6 border-b border-slate-200/80 dark:border-slate-800/80">
           <div class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">开发者文档</div>
-          <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">开发者 API 参考 (83)</h1>
+          <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">开发者 API 参考 (100)</h1>
           <p class="text-[15px] leading-7 text-slate-600 dark:text-slate-400">
-            IKLand 通过 LSE 原生跨插件导出机制在命名空间 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">"ZXland"</code> 下暴露了 83 个函数（100% 兼容历史附属插件）。点击任意接口即可复制 <code class="font-mono text-xs">ll.imports</code> 导入代码。
+            IKLand 通过 LSE 原生跨插件导出机制在主命名空间 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">"IKLand"</code> 下暴露了 <strong>100</strong> 个函数（同时保留 <code class="font-mono text-xs">"ZXland"</code> 兼容别名供老附属插件无缝运行）。点击任意接口即可复制 <code class="font-mono text-xs">ll.imports</code> 导入代码。
           </p>
         </div>
 
@@ -973,10 +980,10 @@ ikland import</code></pre>
           <div class="code-window">
             <div class="code-header">
               <div class="code-dots"><span class="bg-rose-500/80"></span><span class="bg-amber-400/80"></span><span class="bg-emerald-500/80"></span></div>
-              <button type="button" data-copy='const getLandAt = ll.imports("ZXland", "getLandAt");&#10;const hasPermission = ll.imports("ZXland", "hasPermission");&#10;&#10;mc.listen("onUseItem", (pl) =&gt; {&#10;  const p = pl.blockPos;&#10;  const land = getLandAt(p.x, p.y, p.z, p.dimid);&#10;  if (land &amp;&amp; !hasPermission(land.id, pl.xuid, "itemUse")) {&#10;    pl.tell("§c你没有权限在此领地使用该物品");&#10;    return false;&#10;  }&#10;});' class="copy-btn text-xs text-slate-400 hover:text-white transition">复制代码</button>
+              <button type="button" data-copy='const getLandAt = ll.imports("IKLand", "getLandAt");&#10;const hasPermission = ll.imports("IKLand", "hasPermission");&#10;&#10;mc.listen("onUseItem", (pl) =&gt; {&#10;  const p = pl.blockPos;&#10;  const land = getLandAt(p.x, p.y, p.z, p.dimid);&#10;  if (land &amp;&amp; !hasPermission(land.id, pl.xuid, "itemUse")) {&#10;    pl.tell("§c你没有权限在此领地使用该物品");&#10;    return false;&#10;  }&#10;});' class="copy-btn text-xs text-slate-400 hover:text-white transition">复制代码</button>
             </div>
-            <pre class="p-4 text-[12.5px] leading-6 font-mono text-slate-200 overflow-x-auto"><code>const getLandAt = ll.imports("ZXland", "getLandAt");
-const hasPermission = ll.imports("ZXland", "hasPermission");
+            <pre class="p-4 text-[12.5px] leading-6 font-mono text-slate-200 overflow-x-auto"><code>const getLandAt = ll.imports("IKLand", "getLandAt");
+const hasPermission = ll.imports("IKLand", "hasPermission");
 
 mc.listen("onUseItem", (pl) =&gt; {
   const p = pl.blockPos;
@@ -991,8 +998,8 @@ mc.listen("onUseItem", (pl) =&gt; {
 
         <div id="api-explorer" class="space-y-4 scroll-mt-20">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h2 class="text-xl font-bold text-slate-900 dark:text-white">全部 83 个导出接口</h2>
-            <span id="apiCountBadge" class="text-xs font-mono text-slate-500 dark:text-slate-400">显示 83 / 83</span>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">全部 100 个导出接口</h2>
+            <span id="apiCountBadge" class="text-xs font-mono text-slate-500 dark:text-slate-400">显示 100 / 100</span>
           </div>
           <input id="apiSearchInput" type="text" placeholder="搜索 API 名称、参数或用途（例如 getLandAt、createLand、fly）..." class="w-full h-10 px-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition">
           <div id="apiCatPills" class="flex flex-wrap gap-1.5"></div>
@@ -1036,7 +1043,7 @@ mc.listen("onUseItem", (pl) =&gt; {
                 <span>3. PLand 文件夹里有一堆 .ldb 和 .log 文件，要一个一个转吗？</span>
                 <span class="text-slate-400 group-open:rotate-180 transition-transform">⌄</span>
               </summary>
-              <p class="mt-3 text-[13.5px] leading-6 text-slate-600 dark:text-slate-400">不需要！它们合在一起构成一个完整 LevelDB 数据库。关服后在 <strong>IKLand 存档瘦身助手</strong> 的 <code class="font-mono text-xs">PLand → IKLand</code> 弹窗里直接点 <strong>选目录</strong> 选中整个文件夹，即可一次性合并导出成单个 <code class="font-mono text-xs">import.json</code>。</p>
+              <p class="mt-3 text-[13.5px] leading-6 text-slate-600 dark:text-slate-400">不需要！它们合在一起构成一个完整 LevelDB 数据库。关服后在 <strong>IKLandChunkReset v1.3.0</strong> 的 <code class="font-mono text-xs">⇄ 领地转换</code> 弹窗（PLand / iLand）里直接点 <strong>选目录</strong> 选中整个文件夹，即可一次性合并导出成单个 <code class="font-mono text-xs">import.json</code>。</p>
             </details>
             <details class="group rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/40 p-4">
               <summary class="cursor-pointer font-semibold text-sm text-slate-900 dark:text-white list-none flex items-center justify-between">
@@ -1092,20 +1099,38 @@ mc.listen("onUseItem", (pl) =&gt; {
         </div>
 
         <div class="space-y-6 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-px before:bg-slate-200 dark:before:bg-slate-800">
-          <!-- v3.2.0 -->
-          <div id="cl-v32" class="relative pl-9 scroll-mt-20">
+          <!-- v3.3.0 -->
+          <div id="cl-v33" class="relative pl-9 scroll-mt-20">
             <span class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center shadow-sm">新</span>
             <div class="p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/40 space-y-4">
               <div class="flex flex-wrap items-center gap-2.5">
-                <h2 class="text-lg font-bold text-slate-900 dark:text-white">v3.2.0 — 极速传送、语言包与 PLand 原生迁移</h2>
+                <h2 class="text-lg font-bold text-slate-900 dark:text-white">v3.3.0 — 低卡顿粒子引擎、盔甲架全保护与 iLand 原生迁移</h2>
                 <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">最新稳定版</span>
+              </div>
+              <ul class="space-y-2 text-[13.5px] leading-6 text-slate-600 dark:text-slate-400 list-disc pl-5">
+                <li><strong class="text-slate-800 dark:text-slate-200">低卡顿视野裁剪粒子引擎</strong>：领地边界仅绘制玩家视野半径内（默认 32 格）可见边线，默认 1000ms 刷新、单次硬上限 80 粒子并改用轻量 <code class="font-mono text-xs">endrod</code> 细光点，大领地粒子开销直降 85%～95%。</li>
+                <li><strong class="text-slate-800 dark:text-slate-200">管理表单新增边界与提示开关</strong>：可视化配置表单新增「进入自己领地自动显示边界」（默认关闭）、「显示领地破坏/无权限提示」、视野裁剪半径与单次粒子上限滑块。</li>
+                <li><strong class="text-slate-800 dark:text-slate-200">盔甲架全链路保护修复</strong>：修复访客可借 <code class="font-mono text-xs">attackMobs</code> 默认权限打碎盔甲架的漏洞，全面拦截左键破坏、弓箭/爆炸伤害、右键放置与换装。</li>
+                <li><strong class="text-slate-800 dark:text-slate-200">主世界 / 下界 / 末地维度圈地限制</strong>：新增 <code class="font-mono text-xs">limits.allowedDimensions</code> 配置，支持按维度禁止普通玩家圈地（OP 可配置豁免）。</li>
+                <li><strong class="text-slate-800 dark:text-slate-200">开发者 API 扩充至 100 个 &amp; 启用 <code class="font-mono text-xs">"IKLand"</code> 主命名空间</strong>：新增公共广场、领地管理员、僵尸领地、子领地创建、边界扩展、快照备份与热重载等 17 个新接口，同时保留 <code class="font-mono text-xs">"ZXland"</code> 兼容别名。</li>
+                <li><strong class="text-slate-800 dark:text-slate-200">原生 iLand 双文件数据迁移</strong>：<code class="font-mono text-xs">ikland_migrator.py</code> 新增实测通过的 iLand <code class="font-mono text-xs">data.json</code> + <code class="font-mono text-xs">relationship.json</code> 无损转换，完整还原领主与成员 XUID、53 项权限及 5 项世界保护。</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- v3.2.0 -->
+          <div id="cl-v32" class="relative pl-9 scroll-mt-20">
+            <span class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold flex items-center justify-center">3.2</span>
+            <div class="p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/30 space-y-4">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h2 class="text-base font-bold text-slate-900 dark:text-white">v3.2.0 — 极速传送、语言包与 PLand 原生迁移</h2>
               </div>
               <ul class="space-y-2 text-[13.5px] leading-6 text-slate-600 dark:text-slate-400 list-disc pl-5">
                 <li><strong class="text-slate-800 dark:text-slate-200">极速固定点传送 + 4 秒缓降保护</strong>：彻底修复空岛、地毯、玻璃平台及草方块误判拒传的问题，已设传送点与地标直接传送并附加 4 秒缓降保护。</li>
                 <li><strong class="text-slate-800 dark:text-slate-200">Proxy O(1) 零遍历增量写入</strong>：<code class="font-mono text-xs">saveLandsData()</code> 升级为 <code class="font-mono text-xs">dirtyLandIds</code> 脏数据增量持久化，并精简旧版迁移代码。</li>
                 <li><strong class="text-slate-800 dark:text-slate-200">422 条全量语言包</strong>：自动导出全部表单标题、按钮与聊天提示至 <code class="font-mono text-xs">lang/zh_CN.json</code>，支持自定义 <code class="font-mono text-xs">§</code> 颜色代码与 <code class="font-mono text-xs">ikland reload</code> 热生效。</li>
                 <li><strong class="text-slate-800 dark:text-slate-200">PLand 原生迁移 + <code class="font-mono text-xs">ikland import</code></strong>：内置纯 Python LevelDB + CBOR 解码器；服务端控制台执行 <code class="font-mono text-xs">ikland import</code> 自动将领主与成员 UUID 翻译为真实 XUID 与玩家名并重建空间索引。</li>
-                <li><strong class="text-slate-800 dark:text-slate-200">配套桌面工具与官方文档站</strong>：升级可视化「IKLand 存档瘦身助手」（区块地图、压实 DB、<code class="font-mono text-xs">PLand → IKLand</code> 弹窗）与全新三栏官方文档网页。</li>
+                <li><strong class="text-slate-800 dark:text-slate-200">配套桌面工具与官方文档站</strong>：升级可视化「IKLandChunkReset v1.3.0」（区块地图、压实 DB、<code class="font-mono text-xs">⇄ 领地转换</code> 弹窗（PLand / iLand））与全新三栏官方文档网页。</li>
               </ul>
             </div>
           </div>
@@ -1164,7 +1189,7 @@ mc.listen("onUseItem", (pl) =&gt; {
   <div class="w-full max-w-xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
     <div class="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200 dark:border-slate-800">
       <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="globalSearchInput" type="text" placeholder="搜索指令、权限、83 个开发者 API 或文档章节..." class="w-full bg-transparent text-sm text-slate-900 dark:text-white focus:outline-none">
+      <input id="globalSearchInput" type="text" placeholder="搜索指令、权限、100 个开发者 API 或文档章节..." class="w-full bg-transparent text-sm text-slate-900 dark:text-white focus:outline-none">
       <button id="closeSearchModalBtn" type="button" class="text-[11px] font-mono px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">ESC</button>
     </div>
     <div id="globalSearchResults" class="max-h-[55vh] overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/80"></div>
@@ -1176,11 +1201,11 @@ mc.listen("onUseItem", (pl) =&gt; {
 
 <script>
 const COMMANDS_DATA = [{"cmd": "/land", "alias": "/land gui", "cat": "基础菜单", "perm": "所有人", "desc": "打开 IKLand 主菜单表单（创建、我的领地、快捷管理、公共广场、帮助）"}, {"cmd": "/land new", "alias": "木斧工具", "cat": "选区圈地", "perm": "所有人", "desc": "领取领地选区木斧工具（左键设 A 点清空旧 B 点，右键设 B 点弹创建表单）"}, {"cmd": "/land pos1", "alias": "/land z1", "cat": "选区圈地", "perm": "所有人", "desc": "将当前脚下坐标设为选区第一点 (A 点)"}, {"cmd": "/land pos2", "alias": "/land z2", "cat": "选区圈地", "perm": "所有人", "desc": "将当前脚下坐标设为选区第二点 (B 点)"}, {"cmd": "/land create [名称]", "alias": "/land buy, /land ok, /land confirm", "cat": "选区圈地", "perm": "所有人", "desc": "根据当前 A/B 选区打开购买确认或直接创建领地"}, {"cmd": "/land cancel", "alias": "/land giveup", "cat": "选区圈地", "perm": "所有人", "desc": "取消当前未完成的领地选区并关闭选区粒子预览"}, {"cmd": "/land list", "alias": "/land my", "cat": "领地管理", "perm": "所有人", "desc": "打开「我的领地」列表（含自有领地与参与领地，支持分页与关键词搜索）"}, {"cmd": "/land info", "alias": "-", "cat": "领地管理", "perm": "所有人", "desc": "查看当前脚下所在领地的详细信息（领主、范围、权限组、访问统计）"}, {"cmd": "/land mgr", "alias": "/land set", "cat": "领地管理", "perm": "领主/管理", "desc": "打开当前所在领地的快捷管理面板（集成范围/子领地/权限/成员/地标/飞行）"}, {"cmd": "/land delete", "alias": "-", "cat": "领地管理", "perm": "领主/OP", "desc": "删除或自回收当前领地（若开启自回收则按比例自动退还金币）"}, {"cmd": "/land show", "alias": "/land vis, /land visualize", "cat": "领地管理", "perm": "所有人", "desc": "开启/关闭当前领地或选区的粒子边界可视化显示"}, {"cmd": "/land tp <名称|ID>", "alias": "/land teleport", "cat": "传送地标", "perm": "有传送权限", "desc": "极速固定点传送到目标领地（附带 4 秒缓降保护；历史异常坐标自动安全校准）"}, {"cmd": "/land tp set", "alias": "-", "cat": "传送地标", "perm": "领主/管理", "desc": "将当前脚下精确位置设为当前领地的固定传送点"}, {"cmd": "/land warp <地标名>", "alias": "-", "cat": "传送地标", "perm": "公开/成员", "desc": "快速传送到指定领地地标（附带 4 秒缓降保护）"}, {"cmd": "/land perm", "alias": "/land permission", "cat": "成员权限", "perm": "领主/管理", "desc": "打开当前领地的访客默认权限与细分权限设置界面"}, {"cmd": "/land protect", "alias": "-", "cat": "成员权限", "perm": "领主/管理", "desc": "打开当前领地的 29 项世界与环境保护开关菜单"}, {"cmd": "/land members", "alias": "-", "cat": "成员权限", "perm": "领主/管理", "desc": "打开当前领地成员管理、黑名单、邀请与加入申请审批菜单"}, {"cmd": "/land add <玩家名>", "alias": "/land invite", "cat": "成员权限", "perm": "领主/管理", "desc": "添加成员或发送领地邀请（支持通过 XUID 数据库添加离线玩家）"}, {"cmd": "/land remove <玩家名>", "alias": "/land kick", "cat": "成员权限", "perm": "领主/管理", "desc": "从当前领地移除指定成员"}, {"cmd": "/land fly", "alias": "-", "cat": "特色玩法", "perm": "领主/成员", "desc": "打开当前领地的共享飞行开关与飞行时长购买菜单"}, {"cmd": "/land plaza", "alias": "/land square", "cat": "公共广场", "perm": "所有人", "desc": "打开公共领地广场（按分类筛选、点赞/访问排序、搜索、留言板与一键传送）"}, {"cmd": "/land help", "alias": "-", "cat": "基础菜单", "perm": "所有人", "desc": "在聊天栏查看完整玩家指令帮助"}, {"cmd": "/land admin", "alias": "-", "cat": "管理员", "perm": "领地管理员", "desc": "打开管理员控制台（全服领地管理、备份设置、僵尸领地审查清理、全局配置）"}, {"cmd": "/land reload", "alias": "控制台: ikland reload", "cat": "管理员", "perm": "领地管理员", "desc": "原地热更新 config.json、语言文件与 UI/传送模块（不触发 Command version mismatch）"}, {"cmd": "ikland op add <玩家名|XUID>", "alias": "zxland op add", "cat": "控制台", "perm": "BDS 控制台", "desc": "授予指定玩家领地管理员权限（支持在线名、历史离线名或直接填 XUID）"}, {"cmd": "ikland op remove <玩家名|XUID>", "alias": "zxland op remove", "cat": "控制台", "perm": "BDS 控制台", "desc": "移除指定玩家的领地管理员权限"}, {"cmd": "ikland op list", "alias": "zxland op list", "cat": "控制台", "perm": "BDS 控制台", "desc": "列出当前全部领地管理员（自动解析离线玩家名与 XUID）"}, {"cmd": "ikland reload", "alias": "-", "cat": "控制台", "perm": "BDS 控制台", "desc": "原地热刷新配置、zh_CN.json 语言包与 4 个业务/表单模块，在线玩家零断连"}, {"cmd": "ikland import [JSON路径]", "alias": "默认 plugins/IKLand/import.json", "cat": "控制台", "perm": "BDS 控制台", "desc": "导入跨插件转换后的领地 JSON，自动调用 data.uuid2xuid/uuid2name 翻译领主与成员 UUID 为真实 XUID 与玩家名，跳过已存在领地并重建空间索引"}];
-const APIS_DATA = [["查询与定位", "getLandAt", "x, y, z, dimid", "查询指定坐标所属领地（O(1) 区块索引，重叠时优先返回子领地）"], ["查询与定位", "getLandInfo", "landId", "根据领地 ID 获取完整领地数据对象"], ["查询与定位", "getLandSummary", "landId", "获取领地摘要信息（名称、领主、面积、创建时间、是否含子领地等）"], ["查询与定位", "getLandIdByName", "landName, ownerXuid", "按领地名称（可选限定领主 XUID）查找领地 ID"], ["查询与定位", "getPlayerLands", "xuid", "获取指定玩家拥有的全部领地 ID 列表（O(1) 领主索引）"], ["查询与定位", "getPlayerTrustedLands", "xuid", "获取玩家拥有或作为成员参与的全部领地列表"], ["查询与定位", "getAllLands", "", "获取全服所有领地字典映射对象"], ["查询与定位", "getAllLandsList", "", "获取全服领地数组列表（适合遍历或分页展示）"], ["查询与定位", "getLandCount", "", "获取全服领地总数"], ["查询与定位", "getPlayerLandCount", "xuid", "获取指定玩家当前拥有的领地数量"], ["查询与定位", "getLandBounds", "landId", "获取领地边界坐标 {minX, maxX, minY, maxY, minZ, maxZ, dim, is2D}"], ["查询与定位", "getLandSize", "landId", "获取领地面积（2D）或体积（3D）格数"], ["查询与定位", "isPositionInLand", "x, y, z, dimid, landId", "判断指定三维坐标是否位于目标领地范围内"], ["查询与定位", "getLandsInRange", "pos, range, dimid", "查询以 pos 为中心、半径 range 格内的全部领地"], ["查询与定位", "getLandsByDimension", "dimid", "获取指定维度（0主世界 / 1下界 / 2末地）内的全部领地"], ["查询与定位", "searchLands", "keyword", "按名称或领主名模糊搜索领地"], ["领地与经济", "createLand", "ownerXuid, name, pos1, pos2, dimid, is2D", "以编程方式直接创建领地并自动写入 Schema v2 数据库与索引"], ["领地与经济", "deleteLand", "landId, operatorXuid", "删除指定领地（含其子领地树）并同步清理索引"], ["领地与经济", "renameLand", "landId, operatorXuid, newName", "重命名指定领地"], ["领地与经济", "transferLand", "landId, fromXuid, toXuid", "将领地过户转让给目标 XUID 玩家并更新领主索引"], ["领地与经济", "calculatePrice", "pos1, pos2, is2D", "按当前阶梯折扣配置计算选区建地价格"], ["领地与经济", "getLandValue", "landId", "计算领地估值与当前自回收可退金额"], ["权限与分组", "hasPermission", "landId, xuid, permission", "检查玩家在指定领地是否拥有某项权限（OP 与领主恒为 true）"], ["权限与分组", "canOperate", "landId, xuid, operation", "综合判定玩家是否可执行某项领地操作"], ["权限与分组", "getLandOwner", "landId", "获取领地所有者的 XUID"], ["权限与分组", "isOwner", "landId, xuid", "判断玩家是否为该领地所有者"], ["权限与分组", "isMember", "landId, xuid", "判断玩家是否为该领地成员"], ["权限与分组", "isLandResident", "landId, xuid", "判断玩家是否为该领地主人或成员"], ["权限与分组", "getAllPermissions", "landId", "获取领地全部默认访客权限表"], ["权限与分组", "getPermission", "landId, permission", "读取领地某项默认访客权限开关值"], ["权限与分组", "setPermission", "landId, permission, value", "修改领地某项默认访客权限开关并持久化"], ["权限与分组", "setMemberPermissionGroup", "landId, ownerXuid, memberXuid, groupName", "切换成员的权限组（visitor / member / admin / vip）"], ["权限与分组", "batchSetMemberPermissions", "landId, ownerXuid, memberXuids, permissions", "批量设置多名成员的细分权限"], ["权限与分组", "getPermissionGroups", "", "获取全部已配置的权限组列表"], ["权限与分组", "getPermissionGroupInfo", "groupName", "获取指定权限组的名称与默认权限集"], ["权限与分组", "createPermissionGroup", "ownerXuid, groupName, displayName, permissions", "注册新的自定义权限组"], ["权限与分组", "getMemberLevel", "landId, memberXuid", "获取成员在领地内的权限等级"], ["权限与分组", "setMemberLevel", "landId, memberXuid, level", "修改成员在领地内的权限等级"], ["成员与黑名单", "addMember", "landId, ownerXuid, memberXuid, memberName, permLevel", "添加领地成员（支持离线 XUID）"], ["成员与黑名单", "removeMember", "landId, ownerXuid, memberXuid", "移除指定领地成员"], ["成员与黑名单", "getMemberList", "landId", "获取领地全部成员列表"], ["成员与黑名单", "getMemberInfo", "landId, memberXuid", "获取单个成员的加入时间、权限组与细分权限详情"], ["成员与黑名单", "addToBlacklist", "landId, ownerXuid, targetXuid, targetName", "将玩家加入领地黑名单（进领地自动驱逐）"], ["成员与黑名单", "removeFromBlacklist", "landId, ownerXuid, targetXuid", "将玩家移出领地黑名单"], ["成员与黑名单", "isInBlacklist", "landId, playerXuid", "检查玩家是否处于该领地黑名单中"], ["成员与黑名单", "getBlacklist", "landId", "获取领地完整黑名单列表"], ["成员与黑名单", "sendInvitation", "fromXuid, fromName, targetName, landId", "向目标玩家发送加入领地邀请"], ["成员与黑名单", "getInvitations", "playerName", "获取某玩家收到的待处理领地邀请"], ["成员与黑名单", "acceptInvitationByXuid", "playerXuid, landId", "接受指定领地的加入邀请"], ["成员与黑名单", "declineInvitationByName", "playerName, landId", "拒绝指定领地的加入邀请"], ["成员与黑名单", "sendApplication", "playerXuid, playerName, landId", "向目标领地提交加入申请"], ["成员与黑名单", "getApplications", "landId", "获取指定领地收到的待审批申请列表"], ["成员与黑名单", "acceptApplicationByXuid", "landId, playerXuid", "批准玩家的加入领地申请"], ["成员与黑名单", "declineApplicationByXuid", "landId, playerXuid", "拒绝玩家的加入领地申请"], ["保护与事件", "updateLandProtection", "landId, settings", "批量更新领地世界保护开关并自动刷新 O(1) 快速短路标记"], ["保护与事件", "getAllProtections", "landId", "获取领地全部 32 项保护配置"], ["保护与事件", "getProtection", "landId, key", "读取领地单项保护开关"], ["保护与事件", "setProtection", "landId, key, value", "设置领地单项保护开关"], ["保护与事件", "resetProtections", "landId", "将领地保护配置重置为全局默认值"], ["保护与事件", "setEventSetting", "landId, eventKey, value", "设置领地事件监听细项（与 protection 自动双向同步）"], ["保护与事件", "getEventSetting", "landId, eventKey", "读取领地事件监听细项"], ["保护与事件", "setEnterMessage", "landId, message", "自定义玩家进入领地时的欢迎提示语"], ["保护与事件", "setLeaveMessage", "landId, message", "自定义玩家离开领地时的告别提示语"], ["保护与事件", "getLandMessages", "landId", "获取领地进入与离开提示语"], ["传送与可视化", "teleportPlayer", "player, landId", "调用 IKLand 极速安全传送将玩家送往领地"], ["传送与可视化", "setTeleportPos", "landId, x, y, z", "设置领地的固定传送点坐标"], ["传送与可视化", "getTeleportPos", "landId", "获取领地当前传送点坐标"], ["传送与可视化", "addWarp", "landId, ownerXuid, warpName, x, y, z, isPublic", "在领地内新增公开或私密地标"], ["传送与可视化", "removeWarp", "landId, ownerXuid, warpName", "删除领地内的指定地标"], ["传送与可视化", "teleportToWarp", "player, landId, warpName", "将玩家传送至领地内指定地标"], ["传送与可视化", "getWarpList", "landId", "获取领地内全部地标列表"], ["传送与可视化", "getPublicWarps", "", "获取全服所有公开地标汇总列表"], ["传送与可视化", "visualizeLand", "player, landId", "为玩家开启指定领地的边界粒子可视化"], ["传送与可视化", "stopVisualizeLand", "player", "立即停止该玩家的领地边界粒子显示"], ["子领地与飞行", "getSubLands", "parentId", "获取指定父领地下的所有子领地 ID 列表"], ["子领地与飞行", "getParentLand", "landId", "获取子领地对应的父领地 ID"], ["子领地与飞行", "isSubLand", "landId", "判断指定领地是否为子领地"], ["子领地与飞行", "enableFlight", "player, landId", "为玩家在领地内开启飞行能力"], ["子领地与飞行", "disableFlight", "player", "关闭玩家领地飞行并附加安全缓降"], ["子领地与飞行", "toggleFlight", "landId", "切换领地共享飞行总开关"], ["子领地与飞行", "getFlightStatus", "landId", "获取领地飞行启用状态与剩余共享飞行时长"], ["子领地与飞行", "isPlayerFlying", "playerXuid", "判断玩家当前是否处于 IKLand 赋予的领地飞行状态"], ["全局配置", "getConfig", "", "读取当前生效的 IKLand 全局配置副本"]];
+const APIS_DATA = [["查询与定位", "getLandAt", "x, y, z, dimid", "查询指定坐标所属领地（O(1) 区块索引，重叠时优先返回子领地）"], ["查询与定位", "getLandInfo", "landId", "根据领地 ID 获取完整领地数据对象"], ["查询与定位", "getLandSummary", "landId", "获取领地摘要信息（名称、领主、面积、创建时间、是否含子领地等）"], ["查询与定位", "getLandIdByName", "landName, ownerXuid", "按领地名称（可选限定领主 XUID）查找领地 ID"], ["查询与定位", "getPlayerLands", "xuid", "获取指定玩家拥有的全部领地 ID 列表（O(1) 领主索引）"], ["查询与定位", "getPlayerTrustedLands", "xuid", "获取玩家拥有或作为成员参与的全部领地列表"], ["查询与定位", "getAllLands", "", "获取全服所有领地字典映射对象"], ["查询与定位", "getAllLandsList", "", "获取全服领地数组列表（适合遍历或分页展示）"], ["查询与定位", "getLandCount", "", "获取全服领地总数"], ["查询与定位", "getPlayerLandCount", "xuid", "获取指定玩家当前拥有的领地数量"], ["查询与定位", "getLandBounds", "landId", "获取领地边界坐标 {minX, maxX, minY, maxY, minZ, maxZ, dim, is2D}"], ["查询与定位", "getLandSize", "landId", "获取领地面积（2D）或体积（3D）格数"], ["查询与定位", "isPositionInLand", "x, y, z, dimid, landId", "判断指定三维坐标是否位于目标领地范围内"], ["查询与定位", "getLandsInRange", "pos, range, dimid", "查询以 pos 为中心、半径 range 格内的全部领地"], ["查询与定位", "getLandsByDimension", "dimid", "获取指定维度（0主世界 / 1下界 / 2末地）内的全部领地"], ["查询与定位", "searchLands", "keyword", "按名称或领主名模糊搜索领地"], ["领地与经济", "createLand", "ownerXuid, name, pos1, pos2, dimid, is2D", "以编程方式直接创建领地并自动写入 Schema v2 数据库与索引"], ["领地与经济", "deleteLand", "landId, operatorXuid", "删除指定领地（含其子领地树）并同步清理索引"], ["领地与经济", "renameLand", "landId, operatorXuid, newName", "重命名指定领地"], ["领地与经济", "transferLand", "landId, fromXuid, toXuid", "将领地过户转让给目标 XUID 玩家并更新领主索引"], ["领地与经济", "calculatePrice", "pos1, pos2, is2D", "按当前阶梯折扣配置计算选区建地价格"], ["领地与经济", "getLandValue", "landId", "计算领地估值与当前自回收可退金额"], ["权限与分组", "hasPermission", "landId, xuid, permission", "检查玩家在指定领地是否拥有某项权限（OP 与领主恒为 true）"], ["权限与分组", "canOperate", "landId, xuid, operation", "综合判定玩家是否可执行某项领地操作"], ["权限与分组", "getLandOwner", "landId", "获取领地所有者的 XUID"], ["权限与分组", "isOwner", "landId, xuid", "判断玩家是否为该领地所有者"], ["权限与分组", "isMember", "landId, xuid", "判断玩家是否为该领地成员"], ["权限与分组", "isLandResident", "landId, xuid", "判断玩家是否为该领地主人或成员"], ["权限与分组", "getAllPermissions", "landId", "获取领地全部默认访客权限表"], ["权限与分组", "getPermission", "landId, permission", "读取领地某项默认访客权限开关值"], ["权限与分组", "setPermission", "landId, permission, value", "修改领地某项默认访客权限开关并持久化"], ["权限与分组", "setMemberPermissionGroup", "landId, ownerXuid, memberXuid, groupName", "切换成员的权限组（visitor / member / admin / vip）"], ["权限与分组", "batchSetMemberPermissions", "landId, ownerXuid, memberXuids, permissions", "批量设置多名成员的细分权限"], ["权限与分组", "getPermissionGroups", "", "获取全部已配置的权限组列表"], ["权限与分组", "getPermissionGroupInfo", "groupName", "获取指定权限组的名称与默认权限集"], ["权限与分组", "createPermissionGroup", "ownerXuid, groupName, displayName, permissions", "注册新的自定义权限组"], ["权限与分组", "getMemberLevel", "landId, memberXuid", "获取成员在领地内的权限等级"], ["权限与分组", "setMemberLevel", "landId, memberXuid, level", "修改成员在领地内的权限等级"], ["成员与黑名单", "addMember", "landId, ownerXuid, memberXuid, memberName, permLevel", "添加领地成员（支持离线 XUID）"], ["成员与黑名单", "removeMember", "landId, ownerXuid, memberXuid", "移除指定领地成员"], ["成员与黑名单", "getMemberList", "landId", "获取领地全部成员列表"], ["成员与黑名单", "getMemberInfo", "landId, memberXuid", "获取单个成员的加入时间、权限组与细分权限详情"], ["成员与黑名单", "addToBlacklist", "landId, ownerXuid, targetXuid, targetName", "将玩家加入领地黑名单（进领地自动驱逐）"], ["成员与黑名单", "removeFromBlacklist", "landId, ownerXuid, targetXuid", "将玩家移出领地黑名单"], ["成员与黑名单", "isInBlacklist", "landId, playerXuid", "检查玩家是否处于该领地黑名单中"], ["成员与黑名单", "getBlacklist", "landId", "获取领地完整黑名单列表"], ["成员与黑名单", "sendInvitation", "fromXuid, fromName, targetName, landId", "向目标玩家发送加入领地邀请"], ["成员与黑名单", "getInvitations", "playerName", "获取某玩家收到的待处理领地邀请"], ["成员与黑名单", "acceptInvitationByXuid", "playerXuid, landId", "接受指定领地的加入邀请"], ["成员与黑名单", "declineInvitationByName", "playerName, landId", "拒绝指定领地的加入邀请"], ["成员与黑名单", "sendApplication", "playerXuid, playerName, landId", "向目标领地提交加入申请"], ["成员与黑名单", "getApplications", "landId", "获取指定领地收到的待审批申请列表"], ["成员与黑名单", "acceptApplicationByXuid", "landId, playerXuid", "批准玩家的加入领地申请"], ["成员与黑名单", "declineApplicationByXuid", "landId, playerXuid", "拒绝玩家的加入领地申请"], ["保护与事件", "updateLandProtection", "landId, settings", "批量更新领地世界保护开关并自动刷新 O(1) 快速短路标记"], ["保护与事件", "getAllProtections", "landId", "获取领地全部 32 项保护配置"], ["保护与事件", "getProtection", "landId, key", "读取领地单项保护开关"], ["保护与事件", "setProtection", "landId, key, value", "设置领地单项保护开关"], ["保护与事件", "resetProtections", "landId", "将领地保护配置重置为全局默认值"], ["保护与事件", "setEventSetting", "landId, eventKey, value", "设置领地事件监听细项（与 protection 自动双向同步）"], ["保护与事件", "getEventSetting", "landId, eventKey", "读取领地事件监听细项"], ["保护与事件", "setEnterMessage", "landId, message", "自定义玩家进入领地时的欢迎提示语"], ["保护与事件", "setLeaveMessage", "landId, message", "自定义玩家离开领地时的告别提示语"], ["保护与事件", "getLandMessages", "landId", "获取领地进入与离开提示语"], ["传送与可视化", "teleportPlayer", "player, landId", "调用 IKLand 极速安全传送将玩家送往领地"], ["传送与可视化", "setTeleportPos", "landId, x, y, z", "设置领地的固定传送点坐标"], ["传送与可视化", "getTeleportPos", "landId", "获取领地当前传送点坐标"], ["传送与可视化", "addWarp", "landId, ownerXuid, warpName, x, y, z, isPublic", "在领地内新增公开或私密地标"], ["传送与可视化", "removeWarp", "landId, ownerXuid, warpName", "删除领地内的指定地标"], ["传送与可视化", "teleportToWarp", "player, landId, warpName", "将玩家传送至领地内指定地标"], ["传送与可视化", "getWarpList", "landId", "获取领地内全部地标列表"], ["传送与可视化", "getPublicWarps", "", "获取全服所有公开地标汇总列表"], ["传送与可视化", "visualizeLand", "player, landId", "为玩家开启指定领地的边界粒子可视化"], ["传送与可视化", "stopVisualizeLand", "player", "立即停止该玩家的领地边界粒子显示"], ["子领地与飞行", "getSubLands", "parentId", "获取指定父领地下的所有子领地 ID 列表"], ["子领地与飞行", "getParentLand", "landId", "获取子领地对应的父领地 ID"], ["子领地与飞行", "isSubLand", "landId", "判断指定领地是否为子领地"], ["子领地与飞行", "enableFlight", "player, landId", "为玩家在领地内开启飞行能力"], ["子领地与飞行", "disableFlight", "player", "关闭玩家领地飞行并附加安全缓降"], ["子领地与飞行", "toggleFlight", "landId", "切换领地共享飞行总开关"], ["子领地与飞行", "getFlightStatus", "landId", "获取领地飞行启用状态与剩余共享飞行时长"], ["子领地与飞行", "isPlayerFlying", "playerXuid", "判断玩家当前是否处于 IKLand 赋予的领地飞行状态"], ["全局配置", "getConfig", "", "读取当前生效的 IKLand 全局配置副本"], ["公共广场", "getPublicLands", "", "获取全服所有公开展示在广场的领地列表（含分类、简介、点赞与访问量）"], ["公共广场", "setLandPublic", "landId, isPublic", "设置领地是否在公共广场公开展示"], ["公共广场", "setLandCategory", "landId, category", "设置领地的广场分类标签"], ["公共广场", "setLandDescription", "landId, description", "设置领地的简介说明文案"], ["公共广场", "likeLand", "landId, playerXuid", "为指定领地添加或取消点赞，返回最新点赞状态与总数"], ["公共广场", "getLandLikes", "landId", "获取领地当前点赞数与点赞玩家 XUID 列表"], ["管理员与运维", "isLandAdmin", "xuid", "判断指定 XUID 是否为 IKLand 领地管理员"], ["管理员与运维", "addLandAdmin", "xuid", "以编程方式授予指定 XUID 领地管理员权限"], ["管理员与运维", "removeLandAdmin", "xuid", "以编程方式移除指定 XUID 领地管理员权限"], ["管理员与运维", "getLandAdmins", "", "获取当前全部领地管理员 XUID 列表"], ["管理员与运维", "getZombieLands", "", "获取当前符合僵尸领地条件的领地清单"], ["管理员与运维", "triggerBackup", "", "立即触发一次全服领地快照备份"], ["管理员与运维", "reloadPlugin", "", "以编程方式触发 IKLand 原地热更新"], ["领地与经济", "expandLand", "landId, pos1, pos2", "调整或扩展指定领地边界并自动刷新空间区块索引"], ["领地与经济", "createSubLand", "parentId, ownerXuid, name, pos1, pos2, is2D", "以编程方式在父领地内创建子领地"], ["全局配置", "getVersion", "", "获取当前运行的 IKLand 版本号字符串"], ["全局配置", "isDimensionAllowed", "dimid, xuid", "检查指定维度是否允许该玩家创建领地"]];
 const PERMS_BASE = [["build", "放置方块", "默认关闭"], ["destroy", "破坏方块", "默认关闭"], ["interact", "通用方块交互", "默认关闭"], ["useContainers", "打开箱子/木桶等容器", "默认关闭"], ["useDoors", "开关门/活板门/栅栏门", "默认开启"], ["useRedstone", "操作按钮/拉杆/红石机关", "默认关闭"], ["attackEntities", "攻击普通实体", "默认关闭"], ["attackAnimals", "攻击友好生物/家畜", "默认关闭"], ["attackMobs", "攻击敌对怪物", "默认开启"], ["pvp", "玩家间 PvP 战斗", "默认关闭"], ["itemUse", "常规物品使用", "默认开启"], ["teleport", "传送到该领地", "默认开启"], ["farmland", "耕地耕作与踩踏", "默认开启"], ["pickupItems", "拾取掉落物", "默认开启"], ["dropItems", "丢弃物品", "默认开启"], ["exp", "吸收经验球", "默认开启"], ["throwPotion", "投掷药水/末影珍珠/雪球", "默认关闭"], ["useVehicle", "放置与乘坐船/矿车", "默认开启"], ["useFrames", "操作物品展示框", "默认关闭"], ["useBed", "使用床铺", "默认开启"], ["usePortal", "使用传送门", "默认开启"], ["fly", "领地内飞行权限", "默认关闭"]];
 const PERMS_DETAIL = [["eat", "领地内进食", "回退 → itemUse"], ["useFurnace", "使用熔炉/高炉/烟熏炉", "回退 → useContainers"], ["useBrewing", "使用酿造台", "回退 → useContainers"], ["useBucket", "倒水/倒岩浆/舀取液体", "回退 → build / destroy"], ["useFlint", "使用打火石/火焰弹点火", "回退 → build"], ["useFishing", "使用钓鱼竿勾实体", "回退 → itemUse / attackEntities"], ["useArmorStand", "更改盔甲架装备与姿势", "回退 → interact"], ["usePressurePlate", "踩踏触发压力板", "回退 → useRedstone"], ["useRespawnAnchor", "充能或使用重生锚", "回退 → interact"], ["rideEntity", "骑乘生物或载具", "回退 → useVehicle"], ["shoot", "使用弓/弩/三叉戟射击", "回退 → attackEntities"]];
 const PROTS_DATA = [["preventExplosions", "防综合爆炸破坏", "默认开"], ["preventTNT", "防 TNT 爆炸", "默认开"], ["preventCreeper", "防苦力怕爆炸", "默认开"], ["preventRespawnAnchorExplode", "防重生锚爆炸", "默认开"], ["preventFireSpread", "防火焰蔓延", "默认开"], ["preventLiquidFlow", "防外部水流/岩浆侵入", "默认开"], ["preventPistonPush", "防外部活塞推入方块", "默认开"], ["preventFarmlandDecay", "防耕地退化为泥土", "默认开"], ["preventLeafDecay", "防树叶自然腐烂", "默认关"], ["preventIceMelt", "防冰块融化", "默认开"], ["preventSnowMelt", "防积雪融化", "默认开"], ["preventCoralsFromDying", "防珊瑚失水死亡", "默认开"], ["preventBoneMeal", "禁止访客使用骨粉", "默认关"], ["preventMobSpawning", "禁止领地内自然刷怪", "默认关"], ["preventEndermanTake", "防末影人搬走方块", "默认开"], ["preventHopperInput", "防漏斗跨界吸取容器 (O(1)短路)", "默认关"], ["preventHopperOutput", "防漏斗跨界输出容器 (O(1)短路)", "默认关"], ["preventRedstoneUpdate", "禁止红石信号更新 (O(1)短路)", "默认关"], ["preventCmdBlockExecute", "禁止领地内命令方块执行", "默认开"], ["logContainerChange", "记录容器变更审计日志 (O(1)短路)", "默认关"], ["preventFrameInteract", "防非成员操作展示框", "默认开"], ["preventBucketPlace", "防非成员倒水/岩浆", "默认开"], ["preventBucketTake", "防非成员舀取液体", "默认开"], ["preventArmorStandChange", "防非成员改盔甲架", "默认开"], ["preventRide", "禁止非成员骑乘实体", "默认关"], ["preventPressurePlate", "禁止非成员踩压力板", "默认关"], ["preventProjectileSpawn", "禁止领地内发射投射物", "默认关"], ["fishingProtection", "防钓鱼竿拉走领地内生物", "默认开"], ["allowPlayerEntry", "允许非成员进入领地（关闭则自动驱逐）", "默认开"], ["enableFlyInLand", "允许领地共享飞行功能", "默认开"], ["adminControlledFlight", "仅限管理员授予领地飞行", "默认关"], ["protectionRange", "领地外延保护格数（0为严格边界）", "默认 0"]];
-const SECTION_META = [["overview", "概览与核心特性", "入门指南", [["#ov-highlights", "核心特性"], ["#ov-arch", "模块化目录架构"], ["#ov-quick", "生态工具直达"]]], ["guide", "玩家 30 秒上手", "入门指南", [["#gd-steps", "四步玩转领地"], ["#gd-cards", "玩家高频 6 条指令"], ["#gd-tips", "实用防坑小贴士"]]], ["install", "安装部署与热更新", "入门指南", [["#inst-prereq", "环境与前置依赖"], ["#inst-steps", "三步快速部署"], ["#inst-reload", "原地热更新机制"], ["#inst-upgrade", "从旧版 ZXland 升级"]]], ["config", "配置文件详解", "入门指南", [["#cfg-table", "高频配置项速查"], ["#cfg-template", "带注释参考模板"]]], ["commands", "全量指令手册", "核心功能", [["#cmd-filter", "分类筛选与搜索"], ["#cmd-table", "29 组指令速查表"]]], ["permissions", "权限与保护矩阵", "核心功能", [["#perm-tabs", "65 项开关总览"], ["#perm-groups", "内置权限组层级"]]], ["i18n", "多语言与 UI 自定义", "核心功能", [["#i18n-struct", "zh_CN.json 三层结构"], ["#i18n-color", "颜色代码与示例"], ["#i18n-reload", "修改与热生效"]]], ["migration", "跨插件数据迁移", "生态工具", [["#mig-pland", "PLand 原生解析"], ["#mig-gui", "图形界面一键转换（推荐）"], ["#mig-steps", "命令行转换与控制台导入"], ["#mig-mapping", "字段映射与安全保障"]]], ["chunkreset", "离线区块重置工具", "生态工具", [["#cr-gui", "IKLand 存档瘦身助手"], ["#cr-flow", "标准安全操作流程"], ["#cr-safety", "防误删与数据保障"]]], ["api", "开发者 API 参考", "开发者文档", [["#api-quickstart", "快速接入示例"], ["#api-explorer", "83 个导出接口浏览器"]]], ["faq", "常见问题 FAQ", "版本与社区", [["#faq-ops", "运维与热更新"], ["#faq-mig", "数据迁移与升级"], ["#faq-play", "经济与玩法设置"]]], ["changelog", "更新日志", "版本与社区", [["#cl-v32", "v3.2.0 最新版"], ["#cl-v30", "v3.0.0 模块化重构"], ["#cl-legacy", "v2.x 经典版基线"]]]];
+const SECTION_META = [["overview", "概览与核心特性", "入门指南", [["#ov-highlights", "核心特性"], ["#ov-arch", "模块化目录架构"], ["#ov-quick", "生态工具直达"]]], ["guide", "玩家 30 秒上手", "入门指南", [["#gd-steps", "四步玩转领地"], ["#gd-cards", "玩家高频 6 条指令"], ["#gd-tips", "实用防坑小贴士"]]], ["install", "安装部署与热更新", "入门指南", [["#inst-prereq", "环境与前置依赖"], ["#inst-steps", "三步快速部署"], ["#inst-reload", "原地热更新机制"], ["#inst-upgrade", "从旧版 ZXland 升级"]]], ["config", "配置文件详解", "入门指南", [["#cfg-table", "高频配置项速查"], ["#cfg-template", "带注释参考模板"]]], ["commands", "全量指令手册", "核心功能", [["#cmd-filter", "分类筛选与搜索"], ["#cmd-table", "29 组指令速查表"]]], ["permissions", "权限与保护矩阵", "核心功能", [["#perm-tabs", "65 项开关总览"], ["#perm-groups", "内置权限组层级"]]], ["i18n", "多语言与 UI 自定义", "核心功能", [["#i18n-struct", "zh_CN.json 三层结构"], ["#i18n-color", "颜色代码与示例"], ["#i18n-reload", "修改与热生效"]]], ["migration", "跨插件数据迁移", "生态工具", [["#mig-pland", "PLand 原生解析"], ["#mig-gui", "图形界面一键转换（推荐）"], ["#mig-steps", "命令行转换与控制台导入"], ["#mig-mapping", "字段映射与安全保障"]]], ["chunkreset", "离线区块重置工具", "生态工具", [["#cr-gui", "IKLandChunkReset v1.3.0"], ["#cr-flow", "标准安全操作流程"], ["#cr-safety", "防误删与数据保障"]]], ["api", "开发者 API 参考", "开发者文档", [["#api-quickstart", "快速接入示例"], ["#api-explorer", "100 个导出接口浏览器"]]], ["faq", "常见问题 FAQ", "版本与社区", [["#faq-ops", "运维与热更新"], ["#faq-mig", "数据迁移与升级"], ["#faq-play", "经济与玩法设置"]]], ["changelog", "更新日志", "版本与社区", [["#cl-v33", "v3.3.0 最新版"], ["#cl-v32", "v3.2.0 迁移与语言包"], ["#cl-v30", "v3.0.0 模块化重构"], ["#cl-legacy", "v2.x 经典版基线"]]]];
 
 const state = {
   section: 'overview',
@@ -1378,7 +1403,7 @@ function renderApis() {
     return;
   }
   grid.innerHTML = filtered.map(([cat, name, params, desc]) => {
-    const snippet = `const ${name} = ll.imports("ZXland", "${name}");`;
+    const snippet = `const ${name} = ll.imports("IKLand", "${name}");`;
     return `
       <div class="px-4 py-3.5 hover:bg-slate-50/80 dark:hover:bg-slate-900/50 transition flex flex-col sm:flex-row sm:items-start justify-between gap-2">
         <div class="min-w-0 space-y-1">
